@@ -1,0 +1,6 @@
+{
+  "name": "Life Manager (લાઇફ મેનેજર)",
+  "description": "All-in-one daily life & family organizer for Indian users: Income & Expenses, Loans & EMI, Monthly Budgets, Grocery, Shopping, Bills, Insurance, Medical, Gujarati Panchang & Choghadiya, with Android Kotlin/Compose export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

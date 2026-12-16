@@ -1,0 +1,7 @@
+
+# Android / Capacitor
+android/
+node_modules/
+dist/
+.env
+.env.local
