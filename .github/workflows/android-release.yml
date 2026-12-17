@@ -89,12 +89,15 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease bundleRelease
 
+      - name: Prepare stable APK download name
+        run: cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/life-manager.apk
+
       - name: Upload signed release files
         uses: actions/upload-artifact@v4
         with:
           name: life-manager-signed-release
           path: |
-            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/apk/release/life-manager.apk
             android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
@@ -104,5 +107,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/apk/release/life-manager.apk
             android/app/build/outputs/bundle/release/*.aab
+            public/version.json
