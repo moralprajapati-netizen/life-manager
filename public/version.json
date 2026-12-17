@@ -1,9 +1,9 @@
 {
-  "versionCode": 3,
-  "versionName": "2.1.0",
+  "versionCode": 4,
+  "versionName": "2.2.0",
   "minSupportedCode": 1,
   "apkUrl": "https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk",
-  "releaseNotes": "Native Android release checker is enabled. When a newer signed APK is published, the app prompts the user to download and install it. Web/PWA updates remain automatic.",
-  "releaseNotesGu": "Android એપ નવી સહી કરેલી APK માટે રિલીઝ ચકાસશે અને નવું વર્ઝન ઉપલબ્ધ થાય ત્યારે ડાઉનલોડ/ઇન્સ્ટોલ સૂચના આપશે. Web/PWA અપડેટ આપમેળે ચાલુ રહે છે.",
+  "releaseNotes": "Adds safe removal of built-in sample records and mobile layout fixes. Native APK updates still require a publicly reachable signed APK release.",
+  "releaseNotesGu": "નમૂનાના ડેટા સુરક્ષિત રીતે કાઢવાનો વિકલ્પ અને મોબાઇલ સુધારા. APK Auto-Update માટે પબ્લિક signed APK release જરૂરી છે.",
   "updatedAt": "2026-12-17T00:00:00Z"
 }
