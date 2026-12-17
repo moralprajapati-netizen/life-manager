@@ -2,8 +2,8 @@
   "versionCode": 3,
   "versionName": "2.1.0",
   "minSupportedCode": 1,
-  "apkUrl": "https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk",
-  "releaseNotes": "Native Android release checker is enabled. When a newer signed APK is published, the app prompts the user to download and install it. Web/PWA updates remain automatic.",
-  "releaseNotesGu": "Android એપ હવે નવી સહી કરેલી APK માટે રિલીઝ ચકાસે છે અને નવું વર્ઝન ઉપલબ્ધ થાય ત્યારે ડાઉનલોડ/ઇન્સ્ટોલ સૂચના આપે છે. Web/PWA અપડેટ આપમેળે ચાલુ રહે છે.",
-  "updatedAt": "2026-12-17T00:00:00Z"
+  "apkUrl": "",
+  "releaseNotes": "Gujarati Maas Monthly Calendar Grid (Tithi, Poonam, Amas, Ekadashi), 3D APK Launcher UI, and Auto-Update PWA + Kotlin APK workflow.",
+  "releaseNotesGu": "ગુજરાતી માસનું આખું કેલેન્ડર (તિથિ, પૂનમ, અમાસ, એકાદશી), 3D આઇકન અને ઓટો-અપડેટ APK સપોર્ટ.",
+  "updatedAt": "2026-12-10T18:30:00Z"
 }
