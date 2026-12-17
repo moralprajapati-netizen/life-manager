@@ -338,7 +338,7 @@ export const OfflineIndicator: React.FC<{ language: Language }> = ({ language })
 };
 
 export const AutoUpdateBanner: React.FC<{ language: Language }> = ({ language }) => {
-  const { updateAvailable, applyUpdate } = usePWAInstall();
+  const { updateAvailable, isNative, downloadApkUpdate, applyUpdate } = usePWAInstall();
 
   if (!updateAvailable) return null;
 
@@ -351,10 +351,10 @@ export const AutoUpdateBanner: React.FC<{ language: Language }> = ({ language })
         </span>
       </div>
       <button
-        onClick={applyUpdate}
+        onClick={isNative ? downloadApkUpdate : applyUpdate}
         className="apk-btn-3d px-2.5 py-1 rounded-xl bg-gradient-to-b from-orange-500 to-amber-600 text-white text-[11px] font-bold shrink-0"
       >
-        {language === 'gu' ? 'અપડેટ કરો' : 'Update'}
+        {language === 'gu' ? (isNative ? 'APK ડાઉનલોડ કરો' : 'અપડેટ કરો') : (isNative ? 'Download APK' : 'Update')}
       </button>
     </div>
   );
