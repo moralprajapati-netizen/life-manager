@@ -102,12 +102,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             <button
               key={item.id}
               onClick={() => onSelectTab(item.id)}
-              className="flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center py-0.5 px-0.5 relative transition group active:scale-95"
+              className="flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center py-0.5 px-0.5 relative transition group"
             >
               <div
                 className={`relative w-9 h-8 sm:w-10 rounded-2xl transition-all duration-200 flex items-center justify-center ${
                   isActive
-                    ? `bg-gradient-to-br ${item.activeGrad} apk-icon-3d text-white -translate-y-0.5 scale-105`
+                    ? `bg-gradient-to-br ${item.activeGrad} apk-icon-3d text-white`
                     : `${item.inactiveColor} bg-stone-100/80 group-hover:bg-stone-200/70`
                 }`}
               >
@@ -134,12 +134,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         {/* More Apps Menu button */}
         <button
           onClick={onOpenMoreMenu}
-          className="flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center py-0.5 px-0.5 relative group active:scale-95"
+          className="flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center py-0.5 px-0.5 relative group"
         >
           <div
             className={`relative w-9 h-8 sm:w-10 rounded-2xl transition-all duration-200 flex items-center justify-center ${
               isMoreActive
-                ? 'bg-gradient-to-br from-violet-500 to-purple-600 apk-icon-3d text-white -translate-y-0.5 scale-105'
+                ? 'bg-gradient-to-br from-violet-500 to-purple-600 apk-icon-3d text-white'
                 : 'text-violet-600 bg-stone-100/80 group-hover:bg-stone-200/70'
             }`}
           >
