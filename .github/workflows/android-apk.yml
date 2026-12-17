@@ -38,6 +38,26 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Apply version manifest to Android package
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          manifest = json.loads(Path("public/version.json").read_text())
+          p = Path("android/app/build.gradle")
+          source = p.read_text()
+          match = re.search(r'defaultConfig\\s*\\{[\\s\\S]*?\\n\\s*\\}', source)
+          if not match:
+              raise SystemExit("Could not locate Android defaultConfig block")
+          block = match.group(0)
+          block, code_count = re.subn(r'versionCode\\s+\\d+', f'versionCode {int(manifest["versionCode"])}', block, count=1)
+          block, name_count = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', f'versionName "{manifest["versionName"]}"', block, count=1)
+          if code_count != 1 or name_count != 1:
+              raise SystemExit("Could not update Android versionCode/versionName")
+          p.write_text(source[:match.start()] + block + source[match.end():])
+          print(f"Android package version: {manifest['versionName']} ({manifest['versionCode']})")
+          PY
+
       - name: Build debug APK
         working-directory: android
         run: |
