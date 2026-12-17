@@ -3,8 +3,8 @@ import { registerSW } from 'virtual:pwa-register';
 import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 
-export const APP_VERSION_CODE = 3;
-export const APP_VERSION_NAME = '2.1.0';
+export const APP_VERSION_CODE = 4;
+export const APP_VERSION_NAME = '2.2.0';
 
 export interface RemoteVersionInfo {
   versionCode: number;
