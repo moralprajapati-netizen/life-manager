@@ -1,8 +1,7 @@
 name: Extract uploaded source ZIP
 
 on:
-  push:
-    branches: [main]
+  # Manual only: prevent an old uploaded ZIP from overwriting newer source edits.
   workflow_dispatch:
 
 permissions:
