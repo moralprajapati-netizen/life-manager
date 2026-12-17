@@ -289,6 +289,22 @@ export default function App() {
     playTempleBellChime();
   };
 
+
+  const handleRemoveSampleData = () => {
+    StorageService.removeSampleData();
+    setExpenses(StorageService.getTransactions());
+    setLoans(StorageService.getLoans());
+    setBudgets(StorageService.getBudgets());
+    setFamilyMembers(StorageService.getFamilyMembers());
+    setGroceries(StorageService.getGroceries());
+    setShopping(StorageService.getShopping());
+    setReminders(StorageService.getReminders());
+    setInsurance(StorageService.getInsurance());
+    setMedicalList(StorageService.getMedical());
+    setBills(StorageService.getBills());
+    setNotes(StorageService.getNotes());
+  };
+
   // Transaction Handlers (Income & Expense)
   const handleAddExpense = (expData: Omit<Transaction, 'id' | 'createdAt'>) => {
     const newExp: Transaction = {
@@ -795,6 +811,7 @@ export default function App() {
           isCloudConnected={Boolean(firebaseUser)}
           onOpenFamilySync={() => setIsFamilySyncModalOpen(true)}
           onResetData={handleResetData}
+          onRemoveSampleData={handleRemoveSampleData}
           onOpenAndroidCode={() => setIsAndroidCodeModalOpen(true)}
         />
 
