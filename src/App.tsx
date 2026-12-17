@@ -583,7 +583,7 @@ export default function App() {
           className={`w-full flex flex-col transition-all duration-300 ${
             isPhoneFrame
               ? 'max-w-[430px] h-[100dvh] sm:h-[820px] sm:max-h-[calc(100dvh-2rem)] sm:my-4 sm:rounded-[40px] sm:shadow-2xl sm:border-[8px] sm:border-stone-800 sm:ring-1 sm:ring-stone-700/50 overflow-hidden bg-stone-50'
-              : 'max-w-6xl min-h-[100dvh] bg-stone-50 md:border-x md:border-stone-200/80 md:shadow-sm'
+              : 'max-w-6xl h-[100dvh] md:h-auto md:min-h-[100dvh] overflow-hidden bg-stone-50 md:border-x md:border-stone-200/80 md:shadow-sm'
           }`}
         >
           {/* Single Sticky Top Stack: Header + Quick Module Bar (prevents overlap on any screen size) */}
@@ -611,7 +611,7 @@ export default function App() {
           </div>
 
           {/* Workspace Body: Desktop Left Sidebar + Scrollable Content */}
-          <div className={`flex-1 flex min-h-0 w-full ${isPhoneFrame ? 'overflow-hidden flex-col' : 'flex-col md:flex-row'}`}>
+          <div className={`flex-1 flex min-h-0 w-full overflow-hidden ${isPhoneFrame ? 'flex-col' : 'flex-col md:flex-row'}`}>
             {!isPhoneFrame && (
               <SideNav
                 currentTab={currentTab}
@@ -627,8 +627,8 @@ export default function App() {
 
             <main
               ref={mainScrollRef}
-              className={`flex-1 min-w-0 w-full px-3 sm:px-6 pt-3 sm:pt-4 ${
-                isPhoneFrame ? 'overflow-y-auto pb-8' : 'pb-24 md:pb-8'
+              className={`flex-1 min-h-0 min-w-0 w-full px-3 sm:px-6 pt-3 sm:pt-4 ${
+                isPhoneFrame ? 'overflow-y-auto overscroll-contain pb-8' : 'overflow-y-auto overscroll-contain pb-24 md:pb-8'
               }`}
             >
               {currentTab === 'dashboard' && (
