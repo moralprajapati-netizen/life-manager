@@ -1,0 +1,45 @@
+name: Extract uploaded source ZIP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract source folders from uploaded ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_FILE="life-manager-github-ready(3).zip"
+          test -f "$ZIP_FILE"
+          mkdir -p /tmp/life-manager-extract
+          unzip -o "$ZIP_FILE" 'src/*' 'public/*' -d /tmp/life-manager-extract
+          test -d /tmp/life-manager-extract/src
+          test -d /tmp/life-manager-extract/public
+          cp -a /tmp/life-manager-extract/src .
+          cp -a /tmp/life-manager-extract/public .
+          test -f src/App.tsx
+          test -f public/version.json
+
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src public
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+          else
+            git commit -m "Extract Life Manager source and public assets"
+            git push
+          fi
