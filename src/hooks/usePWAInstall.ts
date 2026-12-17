@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerSW } from 'virtual:pwa-register';
+import { Capacitor } from '@capacitor/core';
+import { Browser } from '@capacitor/browser';
 
 export const APP_VERSION_CODE = 3;
 export const APP_VERSION_NAME = '2.1.0';
@@ -21,6 +23,7 @@ interface BeforeInstallPromptEvent extends Event {
 export function usePWAInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [isNative, setIsNative] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [offlineReady, setOfflineReady] = useState(false);
@@ -31,6 +34,7 @@ export function usePWAInstall() {
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
 
   useEffect(() => {
+    setIsNative(Capacitor.isNativePlatform());
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true;
@@ -54,6 +58,7 @@ export function usePWAInstall() {
     window.addEventListener('appinstalled', handleAppInstalled);
 
     let updateTimer: number | undefined;
+    let nativeUpdateTimer: number | undefined;
     let onVisibility: (() => void) | undefined;
 
     try {
@@ -83,6 +88,19 @@ export function usePWAInstall() {
         },
       });
       updateFnRef.current = updateSW;
+      if (Capacitor.isNativePlatform()) {
+        const checkNativeRelease = async () => {
+          try {
+            const response = await fetch('https://raw.githubusercontent.com/moralprajapati-netizen/life-manager/main/public/version.json?t=' + Date.now(), { cache: 'no-store' });
+            if (!response.ok) return;
+            const remote = (await response.json()) as RemoteVersionInfo;
+            setRemoteVersion(remote);
+            if (remote.versionCode > APP_VERSION_CODE) { setUpdateAvailable(true); setUpdateStatus('update-available'); }
+          } catch { /* Offline-safe. */ }
+        };
+        void checkNativeRelease();
+        nativeUpdateTimer = window.setInterval(checkNativeRelease, 6 * 60 * 60 * 1000);
+      }
     } catch {
       // Safe fallback in restricted iframe environments
     }
@@ -91,6 +109,7 @@ export function usePWAInstall() {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
       if (updateTimer) window.clearInterval(updateTimer);
+      if (nativeUpdateTimer) window.clearInterval(nativeUpdateTimer);
       if (onVisibility) document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
@@ -128,7 +147,8 @@ export function usePWAInstall() {
       if (registrationRef.current) {
         await registrationRef.current.update().catch(() => {});
       }
-      const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+      const versionUrl = Capacitor.isNativePlatform() ? `https://raw.githubusercontent.com/moralprajapati-netizen/life-manager/main/public/version.json?t=${Date.now()}` : `/version.json?t=${Date.now()}`;
+      const res = await fetch(versionUrl, { cache: 'no-store' });
       if (res.ok) {
         const data = (await res.json()) as RemoteVersionInfo;
         setRemoteVersion(data);
@@ -148,7 +168,15 @@ export function usePWAInstall() {
     }
   }, [updateAvailable]);
 
+  const downloadApkUpdate = async () => {
+    const url = remoteVersion?.apkUrl || 'https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk';
+    if (Capacitor.isNativePlatform()) await Browser.open({ url });
+    else window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return {
+    isNative,
+    downloadApkUpdate,
     appVersionCode: APP_VERSION_CODE,
     appVersionName: APP_VERSION_NAME,
     isInstallable: !!deferredPrompt,
