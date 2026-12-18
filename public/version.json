@@ -1,9 +1,9 @@
 {
-  "versionCode": 4,
-  "versionName": "2.2.0",
+  "versionCode": 5,
+  "versionName": "2.2.1",
   "minSupportedCode": 1,
-  "apkUrl": "https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk",
-  "releaseNotes": "Adds safe removal of built-in sample records and mobile layout fixes. Native APK updates still require a publicly reachable signed APK release.",
-  "releaseNotesGu": "નમૂનાના ડેટા સુરક્ષિત રીતે કાઢવાનો વિકલ્પ અને મોબાઇલ સુધારા. APK Auto-Update માટે પબ્લિક signed APK release જરૂરી છે.",
-  "updatedAt": "2026-12-17T00:00:00Z"
+  "apkUrl": "https://moralprajapati-netizen.github.io/life-manager/life-manager.apk",
+  "releaseNotes": "Adds public update feed hosting for native Android update checks while keeping the source repository private.",
+  "releaseNotesGu": "મુખ્ય GitHub રિપોઝિટરી Private રાખીને Android Auto-Update માટે જાહેર Update Feed ઉમેર્યું છે.",
+  "updatedAt": "2026-12-18T00:00:00Z"
 }
