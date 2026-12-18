@@ -59,6 +59,35 @@ jobs:
           print(f"Android package version: {manifest['versionName']} ({manifest['versionCode']})")
           PY
 
+      - name: Authenticate to Google Drive
+        id: drive-auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          token_format: access_token
+
+      - name: Download encrypted signing backup from Google Drive
+        env:
+          DRIVE_ACCESS_TOKEN: ${{ steps.drive-auth.outputs.access_token }}
+          DRIVE_FILE_ID: ${{ secrets.GDRIVE_FILE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DRIVE_FILE_ID:-}" ]; then
+            echo "::error::Missing GitHub Actions secret: GDRIVE_FILE_ID"
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $DRIVE_ACCESS_TOKEN" \
+            "https://www.googleapis.com/drive/v3/files/$DRIVE_FILE_ID?alt=media" \
+            -o /tmp/life-manager-key-backup.zip
+          mkdir -p /tmp/life-manager-key-backup
+          unzip -q /tmp/life-manager-key-backup.zip -d /tmp/life-manager-key-backup
+          KEY_FILE="$(find /tmp/life-manager-key-backup -type f -name '*.gpg' -print -quit)"
+          if [ -z "$KEY_FILE" ]; then
+            echo "::error::The Google Drive ZIP does not contain the encrypted .gpg signing key"
+            exit 1
+          fi
+
       - name: Configure Android signing
         env:
           BACKUP_PASSWORD: ${{ secrets.KEY_BACKUP_ENCRYPTION_PASSWORD }}
@@ -68,11 +97,12 @@ jobs:
             echo "::error::Missing GitHub Actions secret: KEY_BACKUP_ENCRYPTION_PASSWORD"
             exit 1
           fi
-          test -s .github/signing/life-manager-release.p12.gpg
+          KEY_FILE="$(find /tmp/life-manager-key-backup -type f -name '*.gpg' -print -quit)"
+          test -s "$KEY_FILE"
           gpg --batch --yes --pinentry-mode loopback \
             --passphrase "$BACKUP_PASSWORD" \
             --decrypt --output android/app/life-manager-release.p12 \
-            .github/signing/life-manager-release.p12.gpg
+            "$KEY_FILE"
           keytool -list -keystore android/app/life-manager-release.p12 \
             -storetype PKCS12 -storepass "$BACKUP_PASSWORD" -alias life-manager >/dev/null
           export STORE_FILE="$GITHUB_WORKSPACE/android/app/life-manager-release.p12"
@@ -95,11 +125,11 @@ jobs:
               }
           """
           if "signingConfigs {" not in s:
-              s = re.sub(r'(android\s*\{)', r'\1\n' + signing, s, count=1)
-          pattern = r'(buildTypes\s*\{\s*release\s*\{)'
+              s = re.sub(r'(android\\s*\\{)', r'\\1\\n' + signing, s, count=1)
+          pattern = r'(buildTypes\\s*\\{\\s*release\\s*\\{)'
           if not re.search(pattern, s):
               raise SystemExit("Could not locate android buildTypes.release block")
-          s = re.sub(pattern, r'\1\n            signingConfig signingConfigs.release', s, count=1)
+          s = re.sub(pattern, r'\\1\\n            signingConfig signingConfigs.release', s, count=1)
           p.write_text(s)
           PY
 
