@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   release:
@@ -49,12 +51,12 @@ jobs:
           manifest = json.loads(Path("public/version.json").read_text())
           p = Path("android/app/build.gradle")
           source = p.read_text()
-          match = re.search(r'defaultConfig\s*\{[\s\S]*?\n\s*\}', source)
+          match = re.search(r'defaultConfig\\s*\\{[\\s\\S]*?\\n\\s*\\}', source)
           if not match:
               raise SystemExit("Could not locate Android defaultConfig block")
           block = match.group(0)
-          block, code_count = re.subn(r'versionCode\s+\d+', f'versionCode {int(manifest["versionCode"])}', block, count=1)
-          block, name_count = re.subn(r"versionName\s+['\"][^'\"]+['\"]", f'versionName "{manifest["versionName"]}"', block, count=1)
+          block, code_count = re.subn(r'versionCode\\s+\\d+', f'versionCode {int(manifest["versionCode"])}', block, count=1)
+          block, name_count = re.subn(r"versionName\\s+['\\"][^'\\"]+['\\"]", f'versionName "{manifest["versionName"]}"', block, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not update Android versionCode/versionName")
           p.write_text(source[:match.start()] + block + source[match.end():])
@@ -118,11 +120,11 @@ jobs:
               }
           """
           if "signingConfigs {" not in s:
-              s = re.sub(r'(android\s*\{)', r'\1\n' + signing, s, count=1)
-          pattern = r'(buildTypes\s*\{\s*release\s*\{)'
+              s = re.sub(r'(android\\s*\\{)', r'\\1\\n' + signing, s, count=1)
+          pattern = r'(buildTypes\\s*\\{\\s*release\\s*\\{)'
           if not re.search(pattern, s):
               raise SystemExit("Could not locate android buildTypes.release block")
-          s = re.sub(pattern, r'\1\n            signingConfig signingConfigs.release', s, count=1)
+          s = re.sub(pattern, r'\\1\\n            signingConfig signingConfigs.release', s, count=1)
           p.write_text(s)
           PY
 
@@ -153,11 +155,50 @@ jobs:
       - name: Publish versioned GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.2.0
+          tag_name: v2.2.1
           target_commitish: main
-          name: Life Manager 2.2.0
+          name: Life Manager 2.2.1
           generate_release_notes: true
           files: |
             android/app/build/outputs/apk/release/life-manager.apk
             android/app/build/outputs/bundle/release/*.aab
             public/version.json
+
+      - name: Enable GitHub Pages for this private repository
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::GH_SECRETS_TOKEN is missing or empty. It needs repository administration permission to enable Pages."
+            exit 1
+          fi
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null
+          else
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null
+          fi
+
+      - name: Prepare public update feed
+        run: |
+          set -euo pipefail
+          mkdir -p update-site
+          cp android/app/build/outputs/apk/release/life-manager.apk update-site/life-manager.apk
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("public/version.json").read_text())
+          manifest["apkUrl"] = "https://moralprajapati-netizen.github.io/life-manager/life-manager.apk"
+          Path("update-site/version.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n")
+          PY
+
+      - name: Upload public update feed
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: update-site
+
+      - name: Publish public update feed from this repository
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
