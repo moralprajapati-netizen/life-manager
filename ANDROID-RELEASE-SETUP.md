@@ -1,29 +1,22 @@
-# Android Signed Release Setup
+# Android Signed Release
 
-The debug APK workflow is already working. This workflow builds a signed release APK and AAB after the signing secrets are added.
+The debug APK workflow is already working. The signed release workflow builds both a signed APK and AAB using the existing encrypted signing-key backup. The keystore itself and its password must never be committed to this repository.
 
-## One-time signing key setup
+## One-time setup (Google Drive)
 
-Create a NEW keystore for Life Manager and keep a secure offline backup. Do not lose it: future Android updates must use the same signing key. Do not commit the keystore or passwords to this repository.
+1. In Google Drive, open the encrypted backup ZIP already saved in the **Life Manager Secure Backup** folder.
+2. Open **Share** and set **General access** to **Anyone with the link — Viewer**. This makes the encrypted backup downloadable to GitHub Actions; the keystore inside remains GPG-encrypted.
+3. Copy the file ID from the Drive URL. It is the value after `/d/` (or after `id=`).
+4. In GitHub, open **Settings → Secrets and variables → Actions** and add/update this repository secret:
+   - `GDRIVE_FILE_ID` — the Drive file ID (not the whole URL).
+5. Confirm the existing secret `KEY_BACKUP_ENCRYPTION_PASSWORD` is present. Do not send its value in chat.
 
-On a computer with Java installed, run:
+## Build
 
-```bash
-keytool -genkeypair -v -keystore life-manager-release.keystore -alias life-manager -keyalg RSA -keysize 2048 -validity 10000
-```
+Open **Actions → Android Signed Release → Run workflow**. The workflow downloads the encrypted ZIP, decrypts it on the temporary GitHub runner, validates the signing identity, and builds the signed APK and AAB. The keystore is not saved in the repository or as a workflow artifact.
 
-Convert the keystore to Base64:
+A tag beginning with `v` also publishes a GitHub Release. If the repository is private, that release download is private too; public Android in-app APK updates require a publicly reachable APK host.
 
-- Linux/macOS: `base64 -w 0 life-manager-release.keystore`
-- Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("life-manager-release.keystore"))`
+## Security
 
-In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add these four secrets:
-
-1. `ANDROID_KEYSTORE_BASE64` — full Base64 output
-2. `ANDROID_KEYSTORE_PASSWORD` — keystore password
-3. `ANDROID_KEY_ALIAS` — `life-manager`
-4. `ANDROID_KEY_PASSWORD` — key password
-
-Then open **Actions → Android Signed Release → Run workflow**. The workflow uploads both signed APK and AAB as `life-manager-signed-release`. Pushing a tag such as `v2.0.1` also publishes a GitHub Release.
-
-Never share the keystore or passwords in chat or commit them to Git.
+Anyone with the Drive link can download the encrypted backup, but cannot use the signing key without the separate encryption password. Keep the Drive link and password private, and keep a second offline backup. Never share the password or key in chat.
