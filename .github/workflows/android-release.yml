@@ -61,13 +61,9 @@ jobs:
 
       - name: Download encrypted signing backup from public Google Drive link
         env:
-          DRIVE_FILE_ID: ${{ secrets.GDRIVE_FILE_ID }}
+          DRIVE_FILE_ID: "1KZ67eTdsGF7k61Mvg6saAjtGyGSW8Tvm"
         run: |
           set -euo pipefail
-          if [ -z "${DRIVE_FILE_ID:-}" ]; then
-            echo "::error::Missing GitHub Actions secret: GDRIVE_FILE_ID"
-            exit 1
-          fi
           curl --fail-with-body --location --silent --show-error \
             "https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}" \
             -o /tmp/life-manager-key-backup.zip
