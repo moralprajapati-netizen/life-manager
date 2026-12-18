@@ -3,8 +3,9 @@ import { registerSW } from 'virtual:pwa-register';
 import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 
-export const APP_VERSION_CODE = 4;
-export const APP_VERSION_NAME = '2.2.0';
+export const APP_VERSION_CODE = 5;
+export const APP_VERSION_NAME = '2.2.1';
+const PUBLIC_UPDATE_FEED = 'https://moralprajapati-netizen.github.io/life-manager/version.json';
 
 export interface RemoteVersionInfo {
   versionCode: number;
@@ -74,7 +75,6 @@ export function usePWAInstall() {
         onRegisteredSW(_swUrl, registration) {
           if (!registration) return;
           registrationRef.current = registration;
-          // Auto-check for new app updates every 5 minutes & when app returns to foreground
           updateTimer = window.setInterval(() => {
             registration.update().catch(() => {});
           }, 5 * 60 * 1000);
@@ -91,12 +91,17 @@ export function usePWAInstall() {
       if (Capacitor.isNativePlatform()) {
         const checkNativeRelease = async () => {
           try {
-            const response = await fetch('https://raw.githubusercontent.com/moralprajapati-netizen/life-manager/main/public/version.json?t=' + Date.now(), { cache: 'no-store' });
+            const response = await fetch(PUBLIC_UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' });
             if (!response.ok) return;
             const remote = (await response.json()) as RemoteVersionInfo;
             setRemoteVersion(remote);
-            if (remote.versionCode > APP_VERSION_CODE) { setUpdateAvailable(true); setUpdateStatus('update-available'); }
-          } catch { /* Offline-safe. */ }
+            if (remote.versionCode > APP_VERSION_CODE) {
+              setUpdateAvailable(true);
+              setUpdateStatus('update-available');
+            }
+          } catch {
+            // Offline-safe.
+          }
         };
         void checkNativeRelease();
         nativeUpdateTimer = window.setInterval(checkNativeRelease, 6 * 60 * 60 * 1000);
@@ -147,7 +152,9 @@ export function usePWAInstall() {
       if (registrationRef.current) {
         await registrationRef.current.update().catch(() => {});
       }
-      const versionUrl = Capacitor.isNativePlatform() ? `https://raw.githubusercontent.com/moralprajapati-netizen/life-manager/main/public/version.json?t=${Date.now()}` : `/version.json?t=${Date.now()}`;
+      const versionUrl = Capacitor.isNativePlatform()
+        ? `${PUBLIC_UPDATE_FEED}?t=${Date.now()}`
+        : `/version.json?t=${Date.now()}`;
       const res = await fetch(versionUrl, { cache: 'no-store' });
       if (res.ok) {
         const data = (await res.json()) as RemoteVersionInfo;
@@ -169,7 +176,7 @@ export function usePWAInstall() {
   }, [updateAvailable]);
 
   const downloadApkUpdate = async () => {
-    const url = remoteVersion?.apkUrl || 'https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk';
+    const url = remoteVersion?.apkUrl || 'https://moralprajapati-netizen.github.io/life-manager/life-manager.apk';
     if (Capacitor.isNativePlatform()) await Browser.open({ url });
     else window.open(url, '_blank', 'noopener,noreferrer');
   };
