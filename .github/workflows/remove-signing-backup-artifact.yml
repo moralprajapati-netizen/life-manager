@@ -1,0 +1,25 @@
+name: Remove Encrypted Signing Backup Artifact
+
+on:
+  push:
+    paths:
+      - ".github/workflows/remove-signing-backup-artifact.yml"
+
+permissions:
+  actions: write
+
+jobs:
+  delete-backup-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old encrypted signing-key artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -X DELETE \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/moralprajapati-netizen/life-manager/actions/artifacts/17189993962"
