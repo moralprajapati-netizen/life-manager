@@ -1,0 +1,66 @@
+name: Create Android Signing Key Backup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check encryption secret and prevent key replacement
+        env:
+          BACKUP_PASSWORD: ${{ secrets.KEY_BACKUP_ENCRYPTION_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_PASSWORD:-}" ]; then
+            echo "::error::Missing repository secret KEY_BACKUP_ENCRYPTION_PASSWORD"
+            exit 1
+          fi
+          if [ -f android/signing/life-manager-release.p12.enc ]; then
+            echo "::error::A signing key already exists. Refusing to replace it."
+            exit 1
+          fi
+
+      - name: Generate and encrypt signing key
+        env:
+          BACKUP_PASSWORD: ${{ secrets.KEY_BACKUP_ENCRYPTION_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p android/signing
+          keytool -genkeypair -v \
+            -keystore life-manager-release.p12 \
+            -storetype PKCS12 \
+            -storepass "$BACKUP_PASSWORD" \
+            -keypass "$BACKUP_PASSWORD" \
+            -alias life-manager \
+            -keyalg RSA -keysize 4096 -validity 10000 \
+            -dname "CN=Life Manager, O=Life Manager, C=IN"
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 600000 \
+            -in life-manager-release.p12 \
+            -out android/signing/life-manager-release.p12.enc \
+            -pass env:BACKUP_PASSWORD
+          rm -f life-manager-release.p12
+          test -s android/signing/life-manager-release.p12.enc
+
+      - name: Commit encrypted key to private repository
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android/signing/life-manager-release.p12.enc
+          git commit -m "Add encrypted Android signing key backup"
+          git push
+
+      - name: Upload encrypted backup for Drive storage
+        uses: actions/upload-artifact@v4
+        with:
+          name: life-manager-encrypted-signing-key-backup
+          path: android/signing/life-manager-release.p12.enc
+          if-no-files-found: error
+          retention-days: 90
