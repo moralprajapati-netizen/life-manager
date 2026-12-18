@@ -1,0 +1,28 @@
+name: Purge Signing Key From Git History
+
+on:
+  push:
+    paths:
+      - ".github/workflows/purge-signing-key-history.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Remove encrypted signing key from every commit
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user git-filter-repo
+          export PATH="$HOME/.local/bin:$PATH"
+          git filter-repo --force --path .github/signing/life-manager-release.p12.gpg --invert-paths
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin --all
+          git push --force origin --tags
