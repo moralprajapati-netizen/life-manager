@@ -68,9 +68,9 @@ jobs:
             echo "::error::Missing GitHub Actions secret: KEY_BACKUP_ENCRYPTION_PASSWORD"
             exit 1
           fi
-          test -s android/signing/life-manager-release.p12.enc
+          test -s .github/signing/life-manager-release.p12.enc
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
-            -in android/signing/life-manager-release.p12.enc \
+            -in .github/signing/life-manager-release.p12.enc \
             -out android/app/life-manager-release.p12 \
             -pass env:BACKUP_PASSWORD
           keytool -list -keystore android/app/life-manager-release.p12 \
