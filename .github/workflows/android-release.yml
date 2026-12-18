@@ -59,17 +59,8 @@ jobs:
           print(f"Android package version: {manifest['versionName']} ({manifest['versionCode']})")
           PY
 
-      - name: Authenticate to Google Drive
-        id: drive-auth
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
-
-      - name: Download encrypted signing backup from Google Drive
+      - name: Download encrypted signing backup from public Google Drive link
         env:
-          DRIVE_ACCESS_TOKEN: ${{ steps.drive-auth.outputs.access_token }}
           DRIVE_FILE_ID: ${{ secrets.GDRIVE_FILE_ID }}
         run: |
           set -euo pipefail
@@ -77,10 +68,13 @@ jobs:
             echo "::error::Missing GitHub Actions secret: GDRIVE_FILE_ID"
             exit 1
           fi
-          curl --fail-with-body --silent --show-error \
-            -H "Authorization: Bearer $DRIVE_ACCESS_TOKEN" \
-            "https://www.googleapis.com/drive/v3/files/$DRIVE_FILE_ID?alt=media" \
+          curl --fail-with-body --location --silent --show-error \
+            "https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}" \
             -o /tmp/life-manager-key-backup.zip
+          if ! unzip -tq /tmp/life-manager-key-backup.zip >/dev/null; then
+            echo "::error::Google Drive did not return the ZIP. Confirm the encrypted backup is shared as Anyone with the link — Viewer and GDRIVE_FILE_ID is correct."
+            exit 1
+          fi
           mkdir -p /tmp/life-manager-key-backup
           unzip -q /tmp/life-manager-key-backup.zip -d /tmp/life-manager-key-backup
           KEY_FILE="$(find /tmp/life-manager-key-backup -type f -name '*.gpg' -print -quit)"
