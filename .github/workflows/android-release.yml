@@ -61,26 +61,26 @@ jobs:
 
       - name: Configure Android signing
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.KEY_BACKUP_ENCRYPTION_PASSWORD }}
         run: |
           set -euo pipefail
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name:-}" ]; then
-              echo "::error::Missing GitHub Actions secret: $name"
-              exit 1
-            fi
-          done
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/life-manager-release.keystore
-          test -s android/app/life-manager-release.keystore
-          export STORE_FILE="$GITHUB_WORKSPACE/android/app/life-manager-release.keystore"
-          export STORE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
-          export KEY_ALIAS="$ANDROID_KEY_ALIAS"
-          export KEY_PASSWORD="$ANDROID_KEY_PASSWORD"
+          if [ -z "${BACKUP_PASSWORD:-}" ]; then
+            echo "::error::Missing GitHub Actions secret: KEY_BACKUP_ENCRYPTION_PASSWORD"
+            exit 1
+          fi
+          test -s android/signing/life-manager-release.p12.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+            -in android/signing/life-manager-release.p12.enc \
+            -out android/app/life-manager-release.p12 \
+            -pass env:BACKUP_PASSWORD
+          keytool -list -keystore android/app/life-manager-release.p12 \
+            -storetype PKCS12 -storepass "$BACKUP_PASSWORD" -alias life-manager >/dev/null
+          export STORE_FILE="$GITHUB_WORKSPACE/android/app/life-manager-release.p12"
+          export STORE_PASSWORD="$BACKUP_PASSWORD"
+          export KEY_ALIAS="life-manager"
+          export KEY_PASSWORD="$BACKUP_PASSWORD"
           python3 - <<'PY'
-          import os, re
+          import re
           from pathlib import Path
           p = Path("android/app/build.gradle")
           s = p.read_text()
