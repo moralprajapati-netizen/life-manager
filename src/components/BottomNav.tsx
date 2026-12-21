@@ -90,11 +90,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      className={`w-full bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.1)] sticky bottom-0 z-40 safe-bottom ${
+      className={`w-full bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.1)] sticky bottom-0 z-40 safe-bottom shrink-0 ${
         isPhoneFrame ? 'block' : 'md:hidden block'
       }`}
     >
-      <div className="flex items-center justify-around px-1 py-1.5">
+      <div className="flex items-center justify-around px-1 py-1.5 min-h-[64px]">
         {primaryItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -102,7 +102,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             <button
               key={item.id}
               onClick={() => onSelectTab(item.id)}
-              className="flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center py-0.5 px-0.5 relative transition group"
+              className="flex-1 min-w-0 min-h-[56px] flex flex-col items-center justify-center py-0.5 px-0.5 relative transition group"
             >
               <div
                 className={`relative w-9 h-8 sm:w-10 rounded-2xl transition-all duration-200 flex items-center justify-center ${
@@ -119,7 +119,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 )}
               </div>
               <span
-                className={`text-[9.5px] sm:text-[10px] mt-1 tracking-tight transition truncate max-w-full px-0.5 ${
+                className={`text-[10px] sm:text-[10px] mt-1 tracking-tight transition truncate max-w-full px-0.5 ${
                   isActive
                     ? 'font-extrabold text-stone-900'
                     : 'font-semibold text-stone-500 group-hover:text-stone-800'
