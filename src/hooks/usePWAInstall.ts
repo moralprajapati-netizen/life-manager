@@ -3,8 +3,8 @@ import { registerSW } from 'virtual:pwa-register';
 import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 
-export const APP_VERSION_CODE = 5;
-export const APP_VERSION_NAME = '2.2.1';
+export const APP_VERSION_CODE = 6;
+export const APP_VERSION_NAME = '2.2.2';
 const PUBLIC_UPDATE_FEED = 'https://moralprajapati-netizen.github.io/life-manager/version.json';
 
 export interface RemoteVersionInfo {
@@ -176,7 +176,11 @@ export function usePWAInstall() {
   }, [updateAvailable]);
 
   const downloadApkUpdate = async () => {
-    const url = remoteVersion?.apkUrl || 'https://moralprajapati-netizen.github.io/life-manager/life-manager.apk';
+    const url = remoteVersion?.apkUrl;
+    if (!url) {
+      setUpdateStatus('error');
+      return;
+    }
     if (Capacitor.isNativePlatform()) await Browser.open({ url });
     else window.open(url, '_blank', 'noopener,noreferrer');
   };
