@@ -388,7 +388,7 @@ export const StorageService = {
   saveShopping: (items: ShoppingItem[]) => saveStoredData(STORAGE_KEYS.SHOPPING, items),
 
   getReminders: (): Reminder[] => {
-    const list = getStoredData<any[]>(STORAGE_KEYS.REMINDERS, SEED_REMINDERS);
+    const list = getStoredData<any[]>(STORAGE_KEYS.REMINDERS, []);
     return list.map((r) => ({
       ...r,
       priority: r.priority || 'medium',
@@ -398,7 +398,7 @@ export const StorageService = {
   saveReminders: (items: Reminder[]) => saveStoredData(STORAGE_KEYS.REMINDERS, items),
 
   getInsurance: (): InsuranceRecord[] => {
-    const list = getStoredData<any[]>(STORAGE_KEYS.INSURANCE, SEED_INSURANCE);
+    const list = getStoredData<any[]>(STORAGE_KEYS.INSURANCE, []);
     return list.map((ins) => ({
       ...ins,
       insuranceType: ins.insuranceType || 'other',
@@ -411,7 +411,7 @@ export const StorageService = {
   saveMedical: (items: MedicalRecord[]) => saveStoredData(STORAGE_KEYS.MEDICAL, items),
 
   getBills: (): BillRecord[] => {
-    const list = getStoredData<any[]>(STORAGE_KEYS.BILLS, SEED_BILLS);
+    const list = getStoredData<any[]>(STORAGE_KEYS.BILLS, []);
     return list.map((b) => ({
       ...b,
       billType: b.billType || (b.category ? String(b.category).toLowerCase() : 'other'),
