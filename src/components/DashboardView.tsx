@@ -227,7 +227,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* 2. 3D Colorful Quick Actions Strip */}
-      <section className="grid grid-cols-4 gap-2.5">
+      <section className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2.5">
         <button
           onClick={() => onOpenAddTransaction('expense')}
           className="bg-white border border-stone-200/90 apk-tile-3d rounded-2xl p-2.5 min-h-[84px] flex flex-col items-center justify-center gap-2"
