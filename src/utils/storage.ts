@@ -360,10 +360,10 @@ export const StorageService = {
           return migrated;
         }
       }
-      saveStoredData(STORAGE_KEYS.TRANSACTIONS, SEED_TRANSACTIONS);
-      return SEED_TRANSACTIONS;
+      saveStoredData(STORAGE_KEYS.TRANSACTIONS, []);
+      return [];
     } catch {
-      return SEED_TRANSACTIONS;
+      return [];
     }
   },
   saveTransactions: (items: Transaction[]) => saveStoredData(STORAGE_KEYS.TRANSACTIONS, items),
@@ -372,19 +372,19 @@ export const StorageService = {
   getExpenses: (): Transaction[] => StorageService.getTransactions(),
   saveExpenses: (items: Transaction[]) => StorageService.saveTransactions(items),
 
-  getLoans: (): LoanRecord[] => getStoredData(STORAGE_KEYS.LOANS, SEED_LOANS),
+  getLoans: (): LoanRecord[] => getStoredData(STORAGE_KEYS.LOANS, []),
   saveLoans: (items: LoanRecord[]) => saveStoredData(STORAGE_KEYS.LOANS, items),
 
-  getBudgets: (): BudgetRecord[] => getStoredData(STORAGE_KEYS.BUDGETS, SEED_BUDGETS),
+  getBudgets: (): BudgetRecord[] => getStoredData(STORAGE_KEYS.BUDGETS, []),
   saveBudgets: (items: BudgetRecord[]) => saveStoredData(STORAGE_KEYS.BUDGETS, items),
 
-  getFamilyMembers: (): string[] => getStoredData(STORAGE_KEYS.FAMILY_MEMBERS, SEED_FAMILY_MEMBERS),
+  getFamilyMembers: (): string[] => getStoredData(STORAGE_KEYS.FAMILY_MEMBERS, []),
   saveFamilyMembers: (members: string[]) => saveStoredData(STORAGE_KEYS.FAMILY_MEMBERS, members),
 
-  getGroceries: (): GroceryItem[] => getStoredData(STORAGE_KEYS.GROCERIES, SEED_GROCERIES),
+  getGroceries: (): GroceryItem[] => getStoredData(STORAGE_KEYS.GROCERIES, []),
   saveGroceries: (items: GroceryItem[]) => saveStoredData(STORAGE_KEYS.GROCERIES, items),
 
-  getShopping: (): ShoppingItem[] => getStoredData(STORAGE_KEYS.SHOPPING, SEED_SHOPPING),
+  getShopping: (): ShoppingItem[] => getStoredData(STORAGE_KEYS.SHOPPING, []),
   saveShopping: (items: ShoppingItem[]) => saveStoredData(STORAGE_KEYS.SHOPPING, items),
 
   getReminders: (): Reminder[] => {
@@ -407,7 +407,7 @@ export const StorageService = {
   },
   saveInsurance: (items: InsuranceRecord[]) => saveStoredData(STORAGE_KEYS.INSURANCE, items),
 
-  getMedical: (): MedicalRecord[] => getStoredData(STORAGE_KEYS.MEDICAL, SEED_MEDICAL),
+  getMedical: (): MedicalRecord[] => getStoredData(STORAGE_KEYS.MEDICAL, []),
   saveMedical: (items: MedicalRecord[]) => saveStoredData(STORAGE_KEYS.MEDICAL, items),
 
   getBills: (): BillRecord[] => {
@@ -420,7 +420,7 @@ export const StorageService = {
   },
   saveBills: (items: BillRecord[]) => saveStoredData(STORAGE_KEYS.BILLS, items),
 
-  getNotes: (): NoteTask[] => getStoredData(STORAGE_KEYS.NOTES, SEED_NOTES),
+  getNotes: (): NoteTask[] => getStoredData(STORAGE_KEYS.NOTES, []),
   saveNotes: (items: NoteTask[]) => saveStoredData(STORAGE_KEYS.NOTES, items),
 
   getCityId: (): string => {
@@ -476,7 +476,11 @@ export const StorageService = {
     removeSeed<BillRecord>(STORAGE_KEYS.BILLS);
     removeSeed<NoteTask>(STORAGE_KEYS.NOTES);
     const family = getStoredData<string[]>(STORAGE_KEYS.FAMILY_MEMBERS, []);
-    saveStoredData(STORAGE_KEYS.FAMILY_MEMBERS, family.filter((name) => !['પ્રેમભાઈ','મીનાબેન','આરવ'].includes(name)));
+    // Family names have no stable sample IDs. Only clear an untouched demo seed;
+    // never remove a real member just because their name matches a demo name.
+    const untouchedFamilySeed = family.length === SEED_FAMILY_MEMBERS.length &&
+      SEED_FAMILY_MEMBERS.every((name, index) => family[index] === name);
+    if (untouchedFamilySeed) saveStoredData(STORAGE_KEYS.FAMILY_MEMBERS, []);
   },
 
   resetAllData: () => {
