@@ -406,6 +406,26 @@ export const CloudSyncService = {
     }
   },
 
+  async deleteSampleData(userId: string, familyMembers: string[]): Promise<void> {
+    if (!db) return;
+    const sampleIds = {
+      transactions: ['tx_inc_1','tx_inc_2','tx_exp_1','tx_exp_2','tx_exp_3','tx_exp_4','tx_exp_5','tx_exp_6','tx_exp_7'],
+      loans: ['loan_1','loan_2'],
+      budgets: ['bud_food','bud_bills','bud_travel','bud_shopping','bud_medical'],
+      insurances: ['ins_1','ins_2','ins_3'],
+      bills: ['bill_1','bill_2','bill_3','bill_4'],
+      reminders: ['rem_1','rem_2','rem_3','rem_4','rem_5'],
+    };
+    const collections = Object.entries(sampleIds);
+    await Promise.all(collections.flatMap(([name, ids]) =>
+      ids.map((id) => deleteDoc(doc(db!, 'users', userId, name, safeId(id))))
+    ));
+    await setDoc(doc(db, 'users', userId), {
+      familyMembers: trunc(JSON.stringify(familyMembers), 2000),
+      updatedAt: new Date().toISOString(),
+    }, { merge: true });
+  },
+
   async pullAllFromCloud(userId: string): Promise<{
     transactions: Transaction[];
     loans: LoanRecord[];
