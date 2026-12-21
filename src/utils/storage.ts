@@ -311,7 +311,8 @@ export function getStoredData<T>(key: string, seed: T): T {
     }
     return JSON.parse(raw);
   } catch {
-    return seed;
+    // Corrupt or unavailable local data must never repopulate demo records.
+    return [] as unknown as T;
   }
 }
 
