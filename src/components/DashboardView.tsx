@@ -387,7 +387,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {language === 'gu' ? 'તમામ સેવાઓ' : 'All Services'}
           </h3>
         </div>
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-3 min-[420px]:grid-cols-4 gap-2">
           {serviceShortcuts.map((item) => {
             const Icon = item.icon;
             return (
