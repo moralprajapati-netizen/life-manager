@@ -166,17 +166,23 @@ jobs:
 
       - name: Enable GitHub Pages for this private repository
         env:
-          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FALLBACK_GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::error::GH_SECRETS_TOKEN is missing or empty. It needs repository administration permission to enable Pages."
-            exit 1
-          fi
-          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
-            gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null
+          enable_pages() {
+            local token="$1"
+            GH_TOKEN="$token" gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1 &&
+              GH_TOKEN="$token" gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1 && return 0
+            GH_TOKEN="$token" gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1
+          }
+          if enable_pages "${GH_TOKEN}"; then
+            echo "GitHub Pages enabled using the workflow token."
+          elif [ -n "${FALLBACK_GH_TOKEN:-}" ] && enable_pages "${FALLBACK_GH_TOKEN}"; then
+            echo "GitHub Pages enabled using the repository administration token."
           else
-            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null
+            echo "::error::Neither workflow token nor GH_SECRETS_TOKEN could enable GitHub Pages."
+            exit 1
           fi
 
       - name: Prepare public update feed
