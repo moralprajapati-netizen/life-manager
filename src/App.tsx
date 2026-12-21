@@ -290,12 +290,13 @@ export default function App() {
   };
 
 
-  const handleRemoveSampleData = () => {
+  const handleRemoveSampleData = async () => {
     StorageService.removeSampleData();
+    const remainingFamily = StorageService.getFamilyMembers();
     setExpenses(StorageService.getTransactions());
     setLoans(StorageService.getLoans());
     setBudgets(StorageService.getBudgets());
-    setFamilyMembers(StorageService.getFamilyMembers());
+    setFamilyMembers(remainingFamily);
     setGroceries(StorageService.getGroceries());
     setShopping(StorageService.getShopping());
     setReminders(StorageService.getReminders());
@@ -303,6 +304,17 @@ export default function App() {
     setMedicalList(StorageService.getMedical());
     setBills(StorageService.getBills());
     setNotes(StorageService.getNotes());
+    if (firebaseUser) {
+      try {
+        setIsSyncing(true);
+        await CloudSyncService.deleteSampleData(firebaseUser.uid, remainingFamily);
+        setSyncMessage(language === 'gu' ? 'ડેમો ડેટા લોકલ અને ક્લાઉડ બંનેમાંથી દૂર થયો.' : 'Demo data removed from this device and cloud.');
+      } catch (err) {
+        setSyncMessage(err instanceof Error ? err.message : 'Cloud demo-data removal failed');
+      } finally {
+        setIsSyncing(false);
+      }
+    }
   };
 
   // Transaction Handlers (Income & Expense)
