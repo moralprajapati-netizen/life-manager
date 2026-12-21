@@ -1,9 +1,9 @@
 {
-  "versionCode": 5,
-  "versionName": "2.2.1",
+  "versionCode": 6,
+  "versionName": "2.2.2",
   "minSupportedCode": 1,
-  "apkUrl": "https://moralprajapati-netizen.github.io/life-manager/life-manager.apk",
-  "releaseNotes": "Adds public update feed hosting for native Android update checks while keeping the source repository private.",
-  "releaseNotesGu": "મુખ્ય GitHub રિપોઝિટરી Private રાખીને Android Auto-Update માટે જાહેર Update Feed ઉમેર્યું છે.",
-  "updatedAt": "2026-12-18T00:00:00Z"
+  "apkUrl": "",
+  "releaseNotes": "Removes demo data fallbacks and supports deleting identified demo records from cloud sync.",
+  "releaseNotesGu": "ડેમો ડેટા ફરીથી ઉમેરાતો અટકાવ્યો અને ઓળખાયેલા ડેમો રેકોર્ડ લોકલ તથા ક્લાઉડમાંથી દૂર કરવાની સુવિધા.",
+  "updatedAt": "2026-12-21T00:00:00Z"
 }
