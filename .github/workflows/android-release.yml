@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   release:
@@ -155,56 +153,11 @@ jobs:
       - name: Publish versioned GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.2.1
+          tag_name: v2.2.2
           target_commitish: main
-          name: Life Manager 2.2.1
+          name: Life Manager 2.2.2
           generate_release_notes: true
           files: |
             android/app/build/outputs/apk/release/life-manager.apk
             android/app/build/outputs/bundle/release/*.aab
             public/version.json
-
-      - name: Enable GitHub Pages for this private repository
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FALLBACK_GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
-        run: |
-          set -euo pipefail
-          enable_pages() {
-            local token="$1"
-            GH_TOKEN="$token" gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1 &&
-              GH_TOKEN="$token" gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1 && return 0
-            GH_TOKEN="$token" gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1
-          }
-          if enable_pages "${GH_TOKEN}"; then
-            echo "GitHub Pages enabled using the workflow token."
-          elif [ -n "${FALLBACK_GH_TOKEN:-}" ] && enable_pages "${FALLBACK_GH_TOKEN}"; then
-            echo "GitHub Pages enabled using the repository administration token."
-          else
-            echo "::error::Neither workflow token nor GH_SECRETS_TOKEN could enable GitHub Pages."
-            exit 1
-          fi
-
-      - name: Prepare public update feed
-        run: |
-          set -euo pipefail
-          mkdir -p update-site
-          cp android/app/build/outputs/apk/release/life-manager.apk update-site/life-manager.apk
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          manifest = json.loads(Path("public/version.json").read_text())
-          manifest["apkUrl"] = "https://moralprajapati-netizen.github.io/life-manager/life-manager.apk"
-          Path("update-site/version.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-          PY
-
-      - name: Upload public update feed
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: update-site
-
-      - name: Publish public update feed from this repository
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
