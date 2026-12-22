@@ -1,9 +1,9 @@
 {
-  "versionCode": 9,
-  "versionName": "2.2.5",
+  "versionCode": 10,
+  "versionName": "2.2.6",
   "minSupportedCode": 1,
   "apkUrl": "",
-  "releaseNotes": "Adds Profile & Settings and corrects APK update guidance and localhost link handling.",
-  "releaseNotesGu": "પ્રોફાઇલ અને સેટિંગ્સ ઉમેર્યા; APK અપડેટની સાચી સ્થિતિ અને localhost લિંકની સમસ્યા સુધારી.",
-  "updatedAt": "2026-12-22T03:30:00Z"
+  "releaseNotes": "Fixes the Android WebView localhost link shown in the install/update screen.",
+  "releaseNotesGu": "Android APKમાં દેખાતી localhost લિંકની સમસ્યા સુધારી.",
+  "updatedAt": "2026-12-22T04:10:00Z"
 }
