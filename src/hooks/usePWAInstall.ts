@@ -5,7 +5,7 @@ import { Browser } from '@capacitor/browser';
 
 export const APP_VERSION_CODE = 11;
 export const APP_VERSION_NAME = '2.2.7';
-const PUBLIC_UPDATE_FEED = 'https://moralprajapati-netizen.github.io/life-manager/version.json';
+const PUBLIC_UPDATE_FEED = 'https://raw.githubusercontent.com/moralprajapati-netizen/life-manager-updates/main/version.json';
 
 export interface RemoteVersionInfo {
   versionCode: number;
