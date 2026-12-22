@@ -157,9 +157,9 @@ jobs:
       - name: Publish versioned GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.2.4
+          tag_name: v2.2.5
           target_commitish: main
-          name: Life Manager 2.2.4
+          name: Life Manager 2.2.5
           generate_release_notes: true
           files: |
             android/app/build/outputs/apk/release/life-manager.apk
