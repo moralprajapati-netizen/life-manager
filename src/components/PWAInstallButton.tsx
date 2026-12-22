@@ -43,8 +43,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
-  const isLocalOrigin = /^(https?:\\/\\/)?(localhost|127\\.0\\.0\\.1)(:\\d+)?$/i.test(currentOrigin.replace(/^https?:\\/\\//, ''));
-  const activeAppUrl = currentOrigin.startsWith('http') && !isLocalOrigin ? currentOrigin : '';
+  // Capacitor Android WebView runs on https://localhost; never expose that internal URL.
+  const isLocalOrigin = currentOrigin.includes('localhost') || currentOrigin.includes('127.0.0.1');
+  const activeAppUrl = currentOrigin.startsWith('http') && !isLocalOrigin ? currentOrigin : FALLBACK_APP_URL;
 
   // Hide install prompt button once already running in standalone installed mode
   if (isInstalled) {
