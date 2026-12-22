@@ -1,9 +1,9 @@
 {
-  "versionCode": 7,
-  "versionName": "2.2.3",
+  "versionCode": 8,
+  "versionName": "2.2.4",
   "minSupportedCode": 1,
   "apkUrl": "",
-  "releaseNotes": "Prevents deleted cloud demo data from returning and improves update-feed error handling.",
-  "releaseNotesGu": "ક્લાઉડમાંથી કાઢેલો ડેમો ડેટા ફરીથી દેખાતો અટકાવ્યો અને અપડેટ ચેકની ભૂલ સુધારી.",
-  "updatedAt": "2026-12-22T00:00:00Z"
+  "releaseNotes": "Improves mobile update status reporting and makes native APK update limitations clear.",
+  "releaseNotesGu": "મોબાઇલ અપડેટ સ્થિતિની જાણકારી સુધારી અને APK અપડેટની મર્યાદા સ્પષ્ટ કરી.",
+  "updatedAt": "2026-12-22T02:40:00Z"
 }
