@@ -1,4 +1,5 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   LayoutDashboard,
   Wallet,
@@ -137,6 +138,7 @@ export const SideNav: React.FC<SideNavProps> = ({
 
         <PWAInstallButton language={language} variant="full" />
 
+        {!Capacitor.isNativePlatform() && (
         <button
           onClick={onOpenAndroidCode}
           className="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100 transition"
@@ -146,6 +148,7 @@ export const SideNav: React.FC<SideNavProps> = ({
             {language === 'gu' ? 'એન્ડ્રોઇડ કોડ (.ZIP)' : 'Android Code (.ZIP)'}
           </span>
         </button>
+        )}
       </div>
     </aside>
   );
