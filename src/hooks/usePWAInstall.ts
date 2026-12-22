@@ -156,28 +156,31 @@ export function usePWAInstall() {
         ? `${PUBLIC_UPDATE_FEED}?t=${Date.now()}`
         : `/version.json?t=${Date.now()}`;
       const res = await fetch(versionUrl, { cache: 'no-store' });
-      if (res.ok) {
-        const data = (await res.json()) as RemoteVersionInfo;
-        setRemoteVersion(data);
-        if (data.versionCode > APP_VERSION_CODE && data.apkUrl) {
-          setUpdateAvailable(true);
-          setUpdateStatus('update-available');
-          return 'update-available' as const;
-        }
-        if (Capacitor.isNativePlatform() && data.versionCode > APP_VERSION_CODE && !data.apkUrl) {
+      if (!res.ok) {
+        setUpdateStatus('error');
+        return 'error' as const;
+      }
+      const data = (await res.json()) as RemoteVersionInfo;
+      setRemoteVersion(data);
+      if (data.versionCode > APP_VERSION_CODE) {
+        if (!data.apkUrl) {
           setUpdateStatus('error');
           return 'error' as const;
         }
+        setUpdateAvailable(true);
+        setUpdateStatus('update-available');
+        return 'update-available' as const;
       }
-      setUpdateStatus(updateAvailable ? 'update-available' : 'up-to-date');
-      return updateAvailable ? ('update-available' as const) : ('up-to-date' as const);
+      setUpdateAvailable(false);
+      setUpdateStatus('up-to-date');
+      return 'up-to-date' as const;
     } catch {
       setUpdateStatus('error');
       return 'error' as const;
     } finally {
       setCheckingUpdate(false);
     }
-  }, [updateAvailable]);
+  }, []);
 
   const downloadApkUpdate = async () => {
     const url = remoteVersion?.apkUrl;
