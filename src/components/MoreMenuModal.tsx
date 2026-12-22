@@ -1,4 +1,5 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   CalendarDays,
   Receipt,
@@ -95,7 +96,7 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in">
-      <div className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[88dvh] flex flex-col safe-bottom">
+      <div className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[calc(100dvh-env(safe-area-inset-top,0px))] flex flex-col safe-bottom">
         {/* Modal Header */}
         <div className="px-5 py-4 border-b border-stone-800 flex items-center justify-between bg-stone-900 text-white">
           <div className="flex items-center space-x-2.5">
@@ -193,6 +194,7 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
 
             <PWAInstallButton language={language} variant="full" />
 
+            {!Capacitor.isNativePlatform() && (
             <button
               onClick={() => {
                 onClose();
@@ -217,6 +219,7 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
               </div>
               <ChevronRight className="w-4 h-4 text-white/90" />
             </button>
+            )}
 
             {/* Remove demo/sample records while preserving user-created records */}
             {confirmingSampleRemoval ? (
