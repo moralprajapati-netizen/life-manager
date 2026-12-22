@@ -95,7 +95,7 @@ export function usePWAInstall() {
             if (!response.ok) return;
             const remote = (await response.json()) as RemoteVersionInfo;
             setRemoteVersion(remote);
-            if (remote.versionCode > APP_VERSION_CODE) {
+            if (remote.versionCode > APP_VERSION_CODE && remote.apkUrl) {
               setUpdateAvailable(true);
               setUpdateStatus('update-available');
             }
@@ -159,11 +159,15 @@ export function usePWAInstall() {
       if (res.ok) {
         const data = (await res.json()) as RemoteVersionInfo;
         setRemoteVersion(data);
-        if (data.versionCode > APP_VERSION_CODE) {
+        if (data.versionCode > APP_VERSION_CODE && data.apkUrl) {
           setUpdateAvailable(true);
           setUpdateStatus('update-available');
           return 'update-available' as const;
         }
+      }
+      if (Capacitor.isNativePlatform() && data.versionCode > APP_VERSION_CODE && !data.apkUrl) {
+        setUpdateStatus('error');
+        return 'error' as const;
       }
       setUpdateStatus(updateAvailable ? 'update-available' : 'up-to-date');
       return updateAvailable ? ('update-available' as const) : ('up-to-date' as const);
