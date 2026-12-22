@@ -226,9 +226,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       ? language === 'gu'
                         ? `લેટેસ્ટ વર્ઝન v${appVersionName} ચાલુ છે`
                         : `Up to date (v${appVersionName})`
-                      : language === 'gu'
-                        ? `વર્ઝન v${appVersionName} (Auto-Update)`
-                        : `Version v${appVersionName} (Auto-Update)`}
+                      : updateStatus === 'error'
+                        ? language === 'gu'
+                          ? 'અપડેટ ફીડ ઉપલબ્ધ નથી; APK ઓટો-અપડેટ ચાલુ નથી'
+                          : 'Update feed unavailable; APK auto-update is not active'
+                        : language === 'gu'
+                          ? `વર્ઝન v${appVersionName} — અપડેટ ચકાસો`
+                          : `Version v${appVersionName} — check for updates`}
                 </span>
               </div>
 
@@ -282,8 +286,8 @@ export const AppVersionStatusCard: React.FC<{ language: Language }> = ({ languag
       <div className="min-w-0">
         <p className="text-xs font-bold text-stone-800 truncate">
           {language === 'gu'
-            ? `Auto-Update વર્ઝન v${appVersionName} (Build ${appVersionCode})`
-            : `Auto-Update Version v${appVersionName} (Build ${appVersionCode})`}
+            ? `${isNative ? 'એપ વર્ઝન' : 'PWA Auto-Update'} v${appVersionName} (Build ${appVersionCode})`
+            : `${isNative ? 'App Version' : 'PWA Auto-Update'} v${appVersionName} (Build ${appVersionCode})`}
         </p>
         <p className="text-[11px] text-stone-500 truncate">
           {updateAvailable
@@ -294,9 +298,17 @@ export const AppVersionStatusCard: React.FC<{ language: Language }> = ({ languag
               ? language === 'gu'
                 ? 'તમારી એપ લેટેસ્ટ વર્ઝન પર છે ✓'
                 : 'Your app is on the latest version ✓'
-              : language === 'gu'
-                ? 'બેકગ્રાઉન્ડમાં આપમેળે અપડેટ થાય છે'
-                : 'Checks automatically for updates'}
+              : updateStatus === 'error'
+                ? language === 'gu'
+                  ? 'અપડેટ ફીડ ઉપલબ્ધ નથી; APK માટે જાહેર ડાઉનલોડ લિંક જરૂરી છે'
+                  : 'Update feed unavailable; a public APK download link is required'
+                : isNative
+                  ? language === 'gu'
+                    ? 'APK અપડેટ માટે જાહેર ડાઉનલોડ લિંક અને ઇન્સ્ટોલ મંજૂરી જરૂરી છે'
+                    : 'APK updates need a public download link and install confirmation'
+                  : language === 'gu'
+                    ? 'PWA અપડેટ ઉપલબ્ધ થાય ત્યારે ચકાસે છે'
+                    : 'Checks for PWA updates automatically'}
         </p>
       </div>
       {updateAvailable ? (
