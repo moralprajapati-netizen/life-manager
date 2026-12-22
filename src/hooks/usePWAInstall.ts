@@ -164,10 +164,10 @@ export function usePWAInstall() {
           setUpdateStatus('update-available');
           return 'update-available' as const;
         }
-      }
-      if (Capacitor.isNativePlatform() && data.versionCode > APP_VERSION_CODE && !data.apkUrl) {
-        setUpdateStatus('error');
-        return 'error' as const;
+        if (Capacitor.isNativePlatform() && data.versionCode > APP_VERSION_CODE && !data.apkUrl) {
+          setUpdateStatus('error');
+          return 'error' as const;
+        }
       }
       setUpdateStatus(updateAvailable ? 'update-available' : 'up-to-date');
       return updateAvailable ? ('update-available' as const) : ('up-to-date' as const);
