@@ -1,9 +1,9 @@
 {
-  "versionCode": 12,
-  "versionName": "2.2.8",
+  "versionCode": 13,
+  "versionName": "2.2.9",
   "minSupportedCode": 1,
-  "apkUrl": "https://raw.githubusercontent.com/moralprajapati-netizen/life-manager-updates/main/downloads/life-manager-2.2.8.apk",
-  "releaseNotes": "Improves native Android update delivery and version handling.",
-  "releaseNotesGu": "Android APK અપડેટ ડાઉનલોડ અને વર્ઝન વ્યવસ્થામાં સુધારો.",
-  "updatedAt": "2026-12-22T04:01:00Z"
+  "apkUrl": "",
+  "releaseNotes": "Cleaner native Android layout, removes browser/PWA and source ZIP controls from installed APK, and improves full-screen viewport handling.",
+  "releaseNotesGu": "Android એપમાં બ્રાઉઝર/PWA અને ZIP વિકલ્પ દૂર કર્યા, ફુલ-સ્ક્રીન લેઆઉટ સુધાર્યું.",
+  "updatedAt": "2026-12-22T05:00:00Z"
 }
