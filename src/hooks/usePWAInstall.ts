@@ -92,7 +92,10 @@ export function usePWAInstall() {
         const checkNativeRelease = async () => {
           try {
             const response = await fetch(PUBLIC_UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' });
-            if (!response.ok) return;
+            if (!response.ok) {
+              if (navigator.onLine) setUpdateStatus('error');
+              return;
+            }
             const remote = (await response.json()) as RemoteVersionInfo;
             setRemoteVersion(remote);
             if (remote.versionCode > APP_VERSION_CODE && remote.apkUrl) {
@@ -100,7 +103,8 @@ export function usePWAInstall() {
               setUpdateStatus('update-available');
             }
           } catch {
-            // Offline-safe.
+            // Do not report an offline connection as an update-feed failure.
+            if (navigator.onLine) setUpdateStatus('error');
           }
         };
         void checkNativeRelease();
