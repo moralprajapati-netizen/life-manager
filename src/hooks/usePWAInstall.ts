@@ -3,8 +3,8 @@ import { registerSW } from 'virtual:pwa-register';
 import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 
-export const APP_VERSION_CODE = 13;
-export const APP_VERSION_NAME = '2.2.9';
+export const APP_VERSION_CODE = 14;
+export const APP_VERSION_NAME = '2.3.0';
 const PUBLIC_UPDATE_FEED = 'https://raw.githubusercontent.com/moralprajapati-netizen/life-manager-updates/main/version.json';
 
 export interface RemoteVersionInfo {
