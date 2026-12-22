@@ -47,8 +47,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const isLocalOrigin = currentOrigin.includes('localhost') || currentOrigin.includes('127.0.0.1');
   const activeAppUrl = currentOrigin.startsWith('http') && !isLocalOrigin ? currentOrigin : FALLBACK_APP_URL;
 
-  // Hide install prompt button once already running in standalone installed mode
-  if (isInstalled) {
+  // A native APK is already installed; never show the PWA install guide inside it.
+  // Native users can check APK updates from the version status card in Settings.
+  if (isNative || isInstalled) {
     return null;
   }
 
