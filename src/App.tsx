@@ -22,6 +22,7 @@ import { NotesTasksView } from './components/NotesTasksView';
 import { ReportsView } from './components/ReportsView';
 import { AndroidStudioCodeModal } from './components/AndroidStudioCodeModal';
 import { FamilySyncModal } from './components/FamilySyncModal';
+import { SettingsModal } from './components/SettingsModal';
 import { AutoUpdateBanner, OfflineIndicator } from './components/PWAInstallButton';
 
 import { StorageService } from './utils/storage';
@@ -117,6 +118,7 @@ export default function App() {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isAndroidCodeModalOpen, setIsAndroidCodeModalOpen] = useState(false);
   const [isFamilySyncModalOpen, setIsFamilySyncModalOpen] = useState(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [isAddExpenseModalOpen, setIsAddExpenseModalOpen] = useState(false);
   const [addTxType, setAddTxType] = useState<'expense' | 'income'>('expense');
   const [isAddReminderModalOpen, setIsAddReminderModalOpen] = useState(false);
@@ -817,6 +819,18 @@ export default function App() {
           onResetData={handleResetData}
           onRemoveSampleData={handleRemoveSampleData}
           onOpenAndroidCode={() => setIsAndroidCodeModalOpen(true)}
+          onOpenSettings={() => setIsSettingsModalOpen(true)}
+        />
+
+        <SettingsModal
+          isOpen={isSettingsModalOpen}
+          onClose={() => setIsSettingsModalOpen(false)}
+          language={language}
+          onToggleLanguage={handleToggleLanguage}
+          selectedCityId={selectedCityId}
+          onSelectCityId={handleSelectCity}
+          user={firebaseUser}
+          onOpenCloudSync={() => setIsFamilySyncModalOpen(true)}
         />
 
         {/* Family & Cloud Sync Modal */}
