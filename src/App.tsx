@@ -23,7 +23,7 @@ import { ReportsView } from './components/ReportsView';
 import { AndroidStudioCodeModal } from './components/AndroidStudioCodeModal';
 import { FamilySyncModal } from './components/FamilySyncModal';
 import { SettingsModal } from './components/SettingsModal';
-import { AutoUpdateBanner, OfflineIndicator } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/PWAInstallButton';
 
 import { StorageService } from './utils/storage';
 import { getGujaratiDateInfo } from './utils/gujaratiCalendar';
@@ -599,7 +599,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-[100dvh] w-full overflow-x-clip bg-stone-100 flex flex-col items-center justify-start text-stone-900">
+      <div className="h-[100dvh] min-h-0 w-full overflow-x-clip bg-stone-100 flex flex-col items-center justify-start text-stone-900">
         {/* Main Container - Full Responsive App Shell or Constrained Mobile Preview */}
         <div
           className={`w-full flex flex-col transition-all duration-300 ${
@@ -857,7 +857,6 @@ export default function App() {
         />
 
         {/* PWA Offline & Auto-Update Indicators */}
-        <AutoUpdateBanner language={language} />
         <OfflineIndicator language={language} />
       </div>
     </ErrorBoundary>
