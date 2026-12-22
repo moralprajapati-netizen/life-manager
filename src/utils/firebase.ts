@@ -434,9 +434,10 @@ export const CloudSyncService = {
     reminders: Reminder[];
     budgets: BudgetRecord[];
     familyMembers?: string[];
+    profileExists: boolean;
   }> {
     if (!db) {
-      return { transactions: [], loans: [], insurances: [], bills: [], reminders: [], budgets: [] };
+      return { transactions: [], loans: [], insurances: [], bills: [], reminders: [], budgets: [], profileExists: false };
     }
     try {
       const [profileSnap, txSnap, loanSnap, insSnap, billSnap, remSnap, budSnap] =
@@ -568,7 +569,7 @@ export const CloudSyncService = {
         };
       });
 
-      return { transactions, loans, insurances, bills, reminders, budgets, familyMembers };
+      return { transactions, loans, insurances, bills, reminders, budgets, familyMembers, profileExists: Boolean(profileSnap?.exists()) };
     } catch (error) {
       handleFirestoreError(error, OperationType.LIST, `users/${userId}`);
     }
