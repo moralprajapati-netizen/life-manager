@@ -296,8 +296,8 @@ export const AppVersionStatusCard: React.FC<{ language: Language }> = ({ languag
         <p className="text-[11px] text-stone-500 truncate">
           {updateAvailable
             ? language === 'gu'
-              ? 'નવું અપડેટ ઇન્સ્ટોલ કરવા માટે તૈયાર છે'
-              : 'New version downloaded & ready'
+              ? 'નવું APK અપડેટ ઉપલબ્ધ છે'
+              : 'New APK update is available'
             : updateStatus === 'up-to-date'
               ? language === 'gu'
                 ? 'તમારી એપ લેટેસ્ટ વર્ઝન પર છે ✓'
