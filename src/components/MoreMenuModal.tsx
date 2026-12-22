@@ -12,6 +12,7 @@ import {
   Sparkles,
   Landmark,
   Cloud,
+  Settings,
 } from 'lucide-react';
 import { NavTab } from './BottomNav';
 import { Language, TRANSLATIONS } from '../utils/translations';
@@ -27,6 +28,7 @@ interface MoreMenuModalProps {
   onResetData: () => void;
   onRemoveSampleData: () => void;
   onOpenAndroidCode: () => void;
+  onOpenSettings: () => void;
 }
 
 export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
@@ -39,6 +41,7 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
   onResetData,
   onRemoveSampleData,
   onOpenAndroidCode,
+  onOpenSettings,
 }) => {
   const [confirmingReset, setConfirmingReset] = React.useState(false);
   const [confirmingSampleRemoval, setConfirmingSampleRemoval] = React.useState(false);
@@ -118,6 +121,17 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
 
         {/* List of Modules */}
         <div className="p-4 space-y-2 flex-1 min-h-0 overflow-y-auto">
+          <button
+            onClick={() => { onClose(); onOpenSettings(); }}
+            className="apk-tile-3d w-full flex items-center justify-between p-3 rounded-2xl bg-violet-50 hover:bg-violet-100 border border-violet-200 transition text-left"
+          >
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white"><Settings className="w-5 h-5"/></div>
+              <div><h3 className="text-sm font-bold text-violet-950">{language === 'gu' ? 'પ્રોફાઇલ અને સેટિંગ્સ' : 'Profile & Settings'}</h3><p className="text-xs text-violet-700">{language === 'gu' ? 'એકાઉન્ટ, ભાષા, શહેર અને ડેટા પસંદગીઓ' : 'Account, language, city and data preferences'}</p></div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-violet-600"/>
+          </button>
+
           {/* Family & Cloud Sync Entry */}
           <button
             onClick={() => {
