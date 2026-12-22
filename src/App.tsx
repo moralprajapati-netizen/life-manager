@@ -193,33 +193,25 @@ export default function App() {
     try {
       setIsSyncing(true);
       const data = await CloudSyncService.pullAllFromCloud(firebaseUser.uid);
-      if (data.transactions.length > 0) {
+      if (data.profileExists) {
+        // An existing cloud profile is authoritative, including empty collections.
+        // This prevents deleted demo records from being restored from stale local storage.
         setExpenses(data.transactions);
         StorageService.saveTransactions(data.transactions);
-      }
-      if (data.loans.length > 0) {
         setLoans(data.loans);
         StorageService.saveLoans(data.loans);
-      }
-      if (data.insurances.length > 0) {
         setInsurance(data.insurances);
         StorageService.saveInsurance(data.insurances);
-      }
-      if (data.bills.length > 0) {
         setBills(data.bills);
         StorageService.saveBills(data.bills);
-      }
-      if (data.reminders.length > 0) {
         setReminders(data.reminders);
         StorageService.saveReminders(data.reminders);
-      }
-      if (data.budgets.length > 0) {
         setBudgets(data.budgets);
         StorageService.saveBudgets(data.budgets);
-      }
-      if (data.familyMembers && data.familyMembers.length > 0) {
-        setFamilyMembers(data.familyMembers);
-        StorageService.saveFamilyMembers(data.familyMembers);
+        if (data.familyMembers !== undefined) {
+          setFamilyMembers(data.familyMembers);
+          StorageService.saveFamilyMembers(data.familyMembers);
+        }
       }
       setSyncMessage(language === 'gu' ? 'ક્લાઉડમાંથી ડેટા અપડેટ થયો!' : 'Synced from cloud!');
     } catch (err) {
