@@ -1,4 +1,5 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   Smartphone,
   Maximize2,
@@ -120,6 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span>{language === 'gu' ? 'EN' : 'ગુજ'}</span>
           </button>
 
+          {!Capacitor.isNativePlatform() && (
           <button
             onClick={onOpenAndroidCode}
             className="hidden sm:flex items-center space-x-1.5 px-3 min-h-[36px] rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 apk-btn-3d text-white text-xs font-bold whitespace-nowrap"
@@ -128,6 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Code2 className="w-3.5 h-3.5 stroke-[2.2]" />
             <span>{language === 'gu' ? 'કોડ (.ZIP)' : 'Code (.ZIP)'}</span>
           </button>
+          )}
 
           <button
             onClick={onTogglePhoneFrame}
