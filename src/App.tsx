@@ -267,50 +267,6 @@ export default function App() {
     }
   };
 
-  const handleResetData = () => {
-    StorageService.resetAllData();
-    setExpenses(StorageService.getTransactions());
-    setLoans(StorageService.getLoans());
-    setBudgets(StorageService.getBudgets());
-    setFamilyMembers(StorageService.getFamilyMembers());
-    setGroceries(StorageService.getGroceries());
-    setShopping(StorageService.getShopping());
-    setReminders(StorageService.getReminders());
-    setInsurance(StorageService.getInsurance());
-    setMedicalList(StorageService.getMedical());
-    setBills(StorageService.getBills());
-    setNotes(StorageService.getNotes());
-    playTempleBellChime();
-  };
-
-
-  const handleRemoveSampleData = async () => {
-    StorageService.removeSampleData();
-    const remainingFamily = StorageService.getFamilyMembers();
-    setExpenses(StorageService.getTransactions());
-    setLoans(StorageService.getLoans());
-    setBudgets(StorageService.getBudgets());
-    setFamilyMembers(remainingFamily);
-    setGroceries(StorageService.getGroceries());
-    setShopping(StorageService.getShopping());
-    setReminders(StorageService.getReminders());
-    setInsurance(StorageService.getInsurance());
-    setMedicalList(StorageService.getMedical());
-    setBills(StorageService.getBills());
-    setNotes(StorageService.getNotes());
-    if (firebaseUser) {
-      try {
-        setIsSyncing(true);
-        await CloudSyncService.deleteSampleData(firebaseUser.uid, remainingFamily);
-        setSyncMessage(language === 'gu' ? 'ડેમો ડેટા લોકલ અને ક્લાઉડ બંનેમાંથી દૂર થયો.' : 'Demo data removed from this device and cloud.');
-      } catch (err) {
-        setSyncMessage(err instanceof Error ? err.message : 'Cloud demo-data removal failed');
-      } finally {
-        setIsSyncing(false);
-      }
-    }
-  };
-
   // Transaction Handlers (Income & Expense)
   const handleAddExpense = (expData: Omit<Transaction, 'id' | 'createdAt'>) => {
     const newExp: Transaction = {
@@ -816,8 +772,6 @@ export default function App() {
           language={language}
           isCloudConnected={Boolean(firebaseUser)}
           onOpenFamilySync={() => setIsFamilySyncModalOpen(true)}
-          onResetData={handleResetData}
-          onRemoveSampleData={handleRemoveSampleData}
           onOpenAndroidCode={() => setIsAndroidCodeModalOpen(true)}
           onOpenSettings={() => setIsSettingsModalOpen(true)}
         />
