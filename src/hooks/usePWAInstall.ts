@@ -3,8 +3,8 @@ import { registerSW } from 'virtual:pwa-register';
 import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 
-export const APP_VERSION_CODE = 12;
-export const APP_VERSION_NAME = '2.2.8';
+export const APP_VERSION_CODE = 13;
+export const APP_VERSION_NAME = '2.2.9';
 const PUBLIC_UPDATE_FEED = 'https://raw.githubusercontent.com/moralprajapati-netizen/life-manager-updates/main/version.json';
 
 export interface RemoteVersionInfo {
@@ -24,8 +24,8 @@ interface BeforeInstallPromptEvent extends Event {
 export function usePWAInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
-  const [isNative, setIsNative] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
+  const [isNative, setIsNative] = useState(() => Capacitor.isNativePlatform());
+  const [isIOS, setIsIOS] = useState(() => typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent));
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [offlineReady, setOfflineReady] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
@@ -35,7 +35,6 @@ export function usePWAInstall() {
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
 
   useEffect(() => {
-    setIsNative(Capacitor.isNativePlatform());
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true;
@@ -101,6 +100,12 @@ export function usePWAInstall() {
             if (remote.versionCode > APP_VERSION_CODE && remote.apkUrl) {
               setUpdateAvailable(true);
               setUpdateStatus('update-available');
+            } else if (remote.versionCode > APP_VERSION_CODE) {
+              setUpdateAvailable(false);
+              setUpdateStatus('error');
+            } else {
+              setUpdateAvailable(false);
+              setUpdateStatus('up-to-date');
             }
           } catch {
             // Do not report an offline connection as an update-feed failure.
