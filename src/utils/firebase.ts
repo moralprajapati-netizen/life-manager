@@ -408,13 +408,20 @@ export const CloudSyncService = {
 
   async deleteSampleData(userId: string, familyMembers: string[]): Promise<void> {
     if (!db) return;
-    const sampleIds = {
+    // Remove demo records from every collection that can contain seeded data.
+    // Some of these collections are local-first today, but deleting their known
+    // IDs in Firestore also prevents old cloud copies from returning later.
+    const sampleIds: Record<string, string[]> = {
       transactions: ['tx_inc_1','tx_inc_2','tx_exp_1','tx_exp_2','tx_exp_3','tx_exp_4','tx_exp_5','tx_exp_6','tx_exp_7'],
       loans: ['loan_1','loan_2'],
       budgets: ['bud_food','bud_bills','bud_travel','bud_shopping','bud_medical'],
       insurances: ['ins_1','ins_2','ins_3'],
       bills: ['bill_1','bill_2','bill_3','bill_4'],
       reminders: ['rem_1','rem_2','rem_3','rem_4','rem_5'],
+      groceries: ['groc_1','groc_2','groc_3','groc_4','groc_5','groc_6','groc_7','groc_8'],
+      shopping: ['shop_1','shop_2','shop_3'],
+      medical: ['med_1','med_2','med_3'],
+      notes: ['note_1','note_2','note_3'],
     };
     const collections = Object.entries(sampleIds);
     await Promise.all(collections.flatMap(([name, ids]) =>
