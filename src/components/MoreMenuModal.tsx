@@ -6,7 +6,6 @@ import {
   HeartPulse,
   CheckSquare,
   BarChart3,
-  RotateCcw,
   Code2,
   X,
   ChevronRight,
@@ -26,8 +25,6 @@ interface MoreMenuModalProps {
   language: Language;
   isCloudConnected: boolean;
   onOpenFamilySync: () => void;
-  onResetData: () => void;
-  onRemoveSampleData: () => void;
   onOpenAndroidCode: () => void;
   onOpenSettings: () => void;
 }
@@ -39,13 +36,9 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
   language,
   isCloudConnected,
   onOpenFamilySync,
-  onResetData,
-  onRemoveSampleData,
   onOpenAndroidCode,
   onOpenSettings,
 }) => {
-  const [confirmingReset, setConfirmingReset] = React.useState(false);
-  const [confirmingSampleRemoval, setConfirmingSampleRemoval] = React.useState(false);
   if (!isOpen) return null;
   const t = TRANSLATIONS[language];
 
@@ -221,59 +214,7 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
             </button>
             )}
 
-            {/* Remove demo/sample records while preserving user-created records */}
-            {confirmingSampleRemoval ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-2">
-                <p className="text-xs text-amber-900 font-semibold">
-                  {language === 'gu'
-                    ? 'ફક્ત એપના પહેલેથી આપેલા નમૂનાના રેકોર્ડ કાઢાશે. તમારા પોતાના ઉમેરેલા રેકોર્ડ રહેશે.'
-                    : 'Only built-in demo records will be removed. Your own records will be kept.'}
-                </p>
-                <div className="flex gap-2">
-                  <button onClick={() => setConfirmingSampleRemoval(false)} className="flex-1 py-2 text-xs font-semibold bg-white text-stone-600 rounded-xl">
-                    {language === 'gu' ? 'રદ કરો' : 'Cancel'}
-                  </button>
-                  <button onClick={() => { onRemoveSampleData(); setConfirmingSampleRemoval(false); onClose(); }} className="flex-1 py-2 text-xs font-bold text-white bg-amber-600 rounded-xl">
-                    {language === 'gu' ? 'નમૂના ડેટા કાઢો' : 'Remove Sample Data'}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <button onClick={() => setConfirmingSampleRemoval(true)} className="w-full flex items-center justify-center space-x-2 p-2.5 text-xs font-semibold text-amber-700 hover:bg-amber-50 rounded-xl transition">
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{language === 'gu' ? 'નમૂનાનો ડેટા કાઢો' : 'Remove Sample Data'}</span>
-              </button>
-            )}
 
-            {/* Reset Seed Data */}
-            {confirmingReset ? (
-              <div className="flex items-center gap-2 pt-1">
-                <button
-                  onClick={() => setConfirmingReset(false)}
-                  className="flex-1 py-2 text-xs font-semibold text-stone-600 bg-stone-100 rounded-xl"
-                >
-                  {language === 'gu' ? 'રદ કરો' : 'Cancel'}
-                </button>
-                <button
-                  onClick={() => {
-                    onResetData();
-                    setConfirmingReset(false);
-                    onClose();
-                  }}
-                  className="flex-1 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl"
-                >
-                  {language === 'gu' ? 'હા, રીસેટ કરો' : 'Confirm Reset'}
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setConfirmingReset(true)}
-                className="w-full flex items-center justify-center space-x-2 p-2.5 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{t.resetData}</span>
-              </button>
-            )}
           </div>
         </div>
       </div>
