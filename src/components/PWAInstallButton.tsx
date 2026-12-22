@@ -42,10 +42,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
-  const activeAppUrl =
-    typeof window !== 'undefined' && window.location.origin.startsWith('http')
-      ? window.location.origin
-      : FALLBACK_APP_URL;
+  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+  const isLocalOrigin = /^(https?:\\/\\/)?(localhost|127\\.0\\.0\\.1)(:\\d+)?$/i.test(currentOrigin.replace(/^https?:\\/\\//, ''));
+  const activeAppUrl = currentOrigin.startsWith('http') && !isLocalOrigin ? currentOrigin : '';
 
   // Hide install prompt button once already running in standalone installed mode
   if (isInstalled) {
@@ -126,9 +125,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                         : 'Auto-Update Mobile App (APK)'}
                   </h3>
                   <p className="text-[11px] font-semibold text-emerald-700">
-                    {language === 'gu'
-                      ? `વર્ઝન v${appVersionName} (Build ${appVersionCode}) · ઓટો-અપડેટ ચાલુ`
-                      : `Version v${appVersionName} (Build ${appVersionCode}) · Auto-Update Active`}
+                    {updateAvailable
+                      ? (language === 'gu' ? `નવું અપડેટ ઉપલબ્ધ · v${appVersionName}` : `Update available · v${appVersionName}`)
+                      : isNative
+                        ? (language === 'gu' ? `વર્ઝન v${appVersionName} · APK અપડેટ લિંક જરૂરી` : `Version v${appVersionName} · APK update link required`)
+                        : (language === 'gu' ? `વર્ઝન v${appVersionName} (Build ${appVersionCode}) · PWA અપડેટ` : `Version v${appVersionName} (Build ${appVersionCode}) · PWA updates`)}
                   </p>
                 </div>
               </div>
@@ -167,7 +168,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       </p>
                       <p>1. નીચેની લિંક તમારા મોબાઇલના <strong>Google Chrome</strong> માં ખોલો.</p>
                       <p>2. ઉપર જમણે <strong>⋮ મેનુ &gt; Install app / Add to Home screen</strong> દબાવો.</p>
-                      <p>3. હવે જ્યારે પણ ગુજરાતી કેલેન્ડર કે નવા ફેરફાર થશે, એપ આપમેળે અપડેટ થશે!</p>
+                      <p>3. વેબ એપના નવા ફેરફારો Service Worker દ્વારા અપડેટ થશે. Android APK માટે અલગ જાહેર APK લિંક અને ઇન્સ્ટોલ મંજૂરી જરૂરી છે.</p>
                     </>
                   ) : (
                     <>
@@ -177,25 +178,26 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       </p>
                       <p>1. Open the app URL below in <strong>Google Chrome</strong> on your phone.</p>
                       <p>2. Tap <strong>⋮ Menu &gt; Install app</strong> (or Add to Home screen).</p>
-                      <p>3. Future calendar &amp; finance updates install automatically in the background.</p>
+                      <p>3. Web app changes update through the service worker. Native APK updates require a public APK link and user installation approval.</p>
                     </>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 rounded-xl bg-stone-100 border border-stone-200 px-3 py-2">
-                  <span className="text-[11px] font-mono text-stone-700 truncate flex-1">
-                    {activeAppUrl}
-                  </span>
-                  <button
-                    onClick={handleCopyUrl}
-                    className="apk-btn-3d px-2.5 py-1.5 rounded-lg bg-stone-900 text-white text-[11px] font-bold flex items-center gap-1 shrink-0"
-                  >
-                    {copiedUrl ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                    <span>{copiedUrl ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
+                {activeAppUrl ? (
+                  <div className="flex items-center gap-2 rounded-xl bg-stone-100 border border-stone-200 px-3 py-2">
+                    <span className="text-[11px] font-mono text-stone-700 truncate flex-1">{activeAppUrl}</span>
+                    <button onClick={handleCopyUrl} className="apk-btn-3d px-2.5 py-1.5 rounded-lg bg-stone-900 text-white text-[11px] font-bold flex items-center gap-1 shrink-0">
+                      {copiedUrl ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedUrl ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs leading-relaxed text-amber-900">
+                    {language === 'gu' ? 'આ ડિવાઇસ માટે જાહેર એપ લિંક સેટ નથી. localhost લિંક શેર કરી શકાતી નથી.' : 'No public app URL is configured for this device. A localhost address cannot be shared.'}
+                  </div>
+                )}
 
-                <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950 leading-relaxed space-y-1">
+                {!isNative && <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950 leading-relaxed space-y-1">
                   {language === 'gu' ? (
                     <>
                       <p className="font-bold text-amber-900">જો pwabuilder.com થી .APK ફાઇલ બનાવવી હોય તો:</p>
@@ -209,7 +211,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       <p>2. Paste that public URL into <strong>pwabuilder.com</strong> &gt; <strong>Android &gt; Generate</strong> to download your .APK.</p>
                     </>
                   )}
-                </div>
+                </div>}
               </div>
             )}
 
