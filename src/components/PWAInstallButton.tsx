@@ -245,7 +245,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   onClick={isNative ? downloadApkUpdate : applyUpdate}
                   className="apk-btn-3d px-3 py-1.5 rounded-xl bg-gradient-to-b from-orange-500 to-amber-600 text-white text-xs font-bold"
                 >
-                  {language === 'gu' ? (isNative ? 'APK ડાઉનલોડ કરો' : 'અપડેટ કરો') : (isNative ? 'Download APK' : 'Update Now')}
+                  {language === 'gu' ? 'અપડેટ કરો' : 'Update Now'}
                 </button>
               ) : (
                 <button
@@ -320,7 +320,7 @@ export const AppVersionStatusCard: React.FC<{ language: Language }> = ({ languag
           onClick={isNative ? downloadApkUpdate : applyUpdate}
           className="apk-btn-3d px-3 py-1.5 rounded-xl bg-gradient-to-b from-orange-500 to-amber-600 text-white text-[11px] font-bold shrink-0"
         >
-          {language === 'gu' ? (isNative ? 'APK મેળવો' : 'અપડેટ કરો') : (isNative ? 'Get APK' : 'Update')}
+          {language === 'gu' ? 'અપડેટ કરો' : 'Update'}
         </button>
       ) : (
         <button
@@ -370,7 +370,7 @@ export const AutoUpdateBanner: React.FC<{ language: Language }> = ({ language })
         onClick={isNative ? downloadApkUpdate : applyUpdate}
         className="apk-btn-3d px-2.5 py-1 rounded-xl bg-gradient-to-b from-orange-500 to-amber-600 text-white text-[11px] font-bold shrink-0"
       >
-        {language === 'gu' ? (isNative ? 'APK ડાઉનલોડ કરો' : 'અપડેટ કરો') : (isNative ? 'Download APK' : 'Update')}
+        {language === 'gu' ? 'અપડેટ કરો' : (isNative ? 'Download APK' : 'Update')}
       </button>
     </div>
   );
