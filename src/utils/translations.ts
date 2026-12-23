@@ -159,7 +159,6 @@ export const TRANSLATIONS = {
     edit: 'સુધારો',
     add: 'ઉમેરો',
     downloadZip: 'Android પ્રોજેક્ટ ડાઉનલોડ કરો',
-    resetData: 'સેમ્પલ ડેટા રીસેટ કરો',
   },
   en: {
     appName: 'Life Manager',
@@ -319,6 +318,5 @@ export const TRANSLATIONS = {
     edit: 'Edit',
     add: 'Add',
     downloadZip: 'Download Android Project (.ZIP)',
-    resetData: 'Reset Demo Data',
   },
 };
