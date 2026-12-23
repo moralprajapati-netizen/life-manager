@@ -1,9 +1,9 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3.0",
+  "versionCode": 15,
+  "versionName": "2.3.1",
   "minSupportedCode": 1,
   "apkUrl": "https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk",
-  "releaseNotes": "Restores the proven GitHub Release APK update link. Removes unused sample-data and reset-data controls while preserving existing user data.",
-  "releaseNotesGu": "પહેલાની GitHub Release APK અપડેટ લિંક ફરી શરૂ કરી. Sample Data અને Reset વિકલ્પ દૂર કર્યા; તમારો ડેટા યથાવત્.",
-  "updatedAt": "2026-12-23T03:15:00Z"
+  "releaseNotes": "Improved Android safe-area and responsive viewport layout. Preserves existing user data.",
+  "releaseNotesGu": "Android મોબાઇલ સ્ક્રીનનું Safe Area અને લેઆઉટ સુધાર્યું. તમારો હાલનો ડેટા યથાવત્ રહેશે.",
+  "updatedAt": "2026-12-23T03:26:18.117Z"
 }
