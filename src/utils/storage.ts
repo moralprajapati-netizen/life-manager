@@ -302,6 +302,49 @@ const SEED_NOTES: NoteTask[] = [
   { id: 'note_3', title: 'નવરાત્રી ગરબા પાસ વ્યવસ્થા', content: 'રાજપથ અને કર્ણાવતી ક્લબના પાસ મિત્ર પાસેથી કલેક્ટ કરી લેવા.', isDone: true, tags: ['તહેવાર'], createdAt: Date.now() - 12000000 },
 ];
 
+// Remove only the fixed demo records shipped by older builds. User-created records
+// use timestamp-based IDs and are intentionally preserved.
+function removeLegacyDemoRecords(): void {
+  try {
+    const demoIds: Record<string, Set<string>> = {
+      [STORAGE_KEYS.TRANSACTIONS]: new Set(['tx_inc_1','tx_inc_2','tx_exp_1','tx_exp_2','tx_exp_3','tx_exp_4','tx_exp_5','tx_exp_6','tx_exp_7']),
+      [STORAGE_KEYS.LEGACY_EXPENSES]: new Set(['tx_inc_1','tx_inc_2','tx_exp_1','tx_exp_2','tx_exp_3','tx_exp_4','tx_exp_5','tx_exp_6','tx_exp_7']),
+      [STORAGE_KEYS.LOANS]: new Set(['loan_1','loan_2']),
+      [STORAGE_KEYS.BUDGETS]: new Set(['bud_food','bud_bills','bud_travel','bud_shopping','bud_medical']),
+      [STORAGE_KEYS.GROCERIES]: new Set(['groc_1','groc_2','groc_3','groc_4','groc_5','groc_6','groc_7','groc_8']),
+      [STORAGE_KEYS.SHOPPING]: new Set(['shop_1','shop_2','shop_3']),
+      [STORAGE_KEYS.REMINDERS]: new Set(['rem_1','rem_2','rem_3','rem_4','rem_5']),
+      [STORAGE_KEYS.INSURANCE]: new Set(['ins_1','ins_2','ins_3']),
+      [STORAGE_KEYS.MEDICAL]: new Set(['med_1','med_2','med_3']),
+      [STORAGE_KEYS.BILLS]: new Set(['bill_1','bill_2','bill_3','bill_4']),
+      [STORAGE_KEYS.NOTES]: new Set(['note_1','note_2','note_3']),
+    };
+    for (const [key, ids] of Object.entries(demoIds)) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter((item) => !item || !ids.has(String(item.id)));
+        if (cleaned.length !== parsed.length) localStorage.setItem(key, JSON.stringify(cleaned));
+      }
+    }
+    const familyRaw = localStorage.getItem(STORAGE_KEYS.FAMILY_MEMBERS);
+    if (familyRaw) {
+      const members = JSON.parse(familyRaw);
+      const demoFamily = ['પ્રેમભાઈ', 'મીનાબેન', 'આરવ'];
+      if (Array.isArray(members) && members.length === demoFamily.length &&
+          demoFamily.every((name, index) => members[index] === name)) {
+        localStorage.setItem(STORAGE_KEYS.FAMILY_MEMBERS, JSON.stringify([]));
+      }
+    }
+  } catch (error) {
+    console.warn('Could not clean legacy demo data:', error);
+  }
+}
+
+// Run before React reads local data so old sample entries disappear on app launch.
+removeLegacyDemoRecords();
+
 export function getStoredData<T>(key: string, seed: T): T {
   try {
     const raw = localStorage.getItem(key);
