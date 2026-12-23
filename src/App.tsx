@@ -23,7 +23,7 @@ import { ReportsView } from './components/ReportsView';
 import { AndroidStudioCodeModal } from './components/AndroidStudioCodeModal';
 import { FamilySyncModal } from './components/FamilySyncModal';
 import { SettingsModal } from './components/SettingsModal';
-import { OfflineIndicator } from './components/PWAInstallButton';
+import { AutoUpdateBanner, OfflineIndicator } from './components/PWAInstallButton';
 
 import { StorageService } from './utils/storage';
 import { getGujaratiDateInfo } from './utils/gujaratiCalendar';
@@ -811,6 +811,7 @@ export default function App() {
         />
 
         {/* PWA Offline & Auto-Update Indicators */}
+        <AutoUpdateBanner language={language} />
         <OfflineIndicator language={language} />
       </div>
     </ErrorBoundary>
