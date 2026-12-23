@@ -561,11 +561,11 @@ export default function App() {
           className={`w-full flex flex-col transition-all duration-300 ${
             isPhoneFrame
               ? 'max-w-[430px] h-[100dvh] sm:h-[820px] sm:max-h-[calc(100dvh-2rem)] sm:my-4 sm:rounded-[40px] sm:shadow-2xl sm:border-[8px] sm:border-stone-800 sm:ring-1 sm:ring-stone-700/50 overflow-hidden bg-stone-50'
-              : 'max-w-6xl h-[100dvh] md:h-auto md:min-h-[100dvh] overflow-hidden bg-stone-50 md:border-x md:border-stone-200/80 md:shadow-sm'
+              : 'max-w-6xl h-[100dvh] min-h-0 overflow-hidden bg-stone-50 md:border-x md:border-stone-200/80 md:shadow-sm'
           }`}
         >
           {/* Single Sticky Top Stack: Header + Quick Module Bar (prevents overlap on any screen size) */}
-          <div className="sticky top-0 z-40 w-full shrink-0">
+          <div className="sticky top-0 z-40 w-full shrink-0 pt-[env(safe-area-inset-top,0px)]">
             <Header
               gujaratiDate={gujaratiDate}
               language={language}
