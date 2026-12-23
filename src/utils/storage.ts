@@ -451,53 +451,6 @@ export const StorageService = {
   },
 
 
-  removeSampleData: () => {
-    const sampleIds = new Set([
-      'tx_inc_1','tx_inc_2','tx_exp_1','tx_exp_2','tx_exp_3','tx_exp_4','tx_exp_5','tx_exp_6','tx_exp_7',
-      'loan_1','loan_2','bud_food','bud_bills','bud_travel','bud_shopping','bud_medical',
-      'groc_1','groc_2','groc_3','groc_4','groc_5','groc_6','groc_7','groc_8',
-      'shop_1','shop_2','shop_3','rem_1','rem_2','rem_3','rem_4','rem_5',
-      'ins_1','ins_2','ins_3','med_1','med_2','med_3','bill_1','bill_2','bill_3','bill_4',
-      'note_1','note_2','note_3',
-    ]);
-    const removeSeed = <T extends { id?: string }>(key: string) => {
-      const current = getStoredData<T[]>(key, []);
-      const filtered = current.filter((item) => !sampleIds.has(String(item.id || '')));
-      saveStoredData(key, filtered);
-      return filtered;
-    };
-    removeSeed<Transaction>(STORAGE_KEYS.TRANSACTIONS);
-    removeSeed<LoanRecord>(STORAGE_KEYS.LOANS);
-    removeSeed<BudgetRecord>(STORAGE_KEYS.BUDGETS);
-    removeSeed<GroceryItem>(STORAGE_KEYS.GROCERIES);
-    removeSeed<ShoppingItem>(STORAGE_KEYS.SHOPPING);
-    removeSeed<Reminder>(STORAGE_KEYS.REMINDERS);
-    removeSeed<InsuranceRecord>(STORAGE_KEYS.INSURANCE);
-    removeSeed<MedicalRecord>(STORAGE_KEYS.MEDICAL);
-    removeSeed<BillRecord>(STORAGE_KEYS.BILLS);
-    removeSeed<NoteTask>(STORAGE_KEYS.NOTES);
-    const family = getStoredData<string[]>(STORAGE_KEYS.FAMILY_MEMBERS, []);
-    // Family names have no stable sample IDs. Only clear an untouched demo seed;
-    // never remove a real member just because their name matches a demo name.
-    const untouchedFamilySeed = family.length === SEED_FAMILY_MEMBERS.length &&
-      SEED_FAMILY_MEMBERS.every((name, index) => family[index] === name);
-    if (untouchedFamilySeed) saveStoredData(STORAGE_KEYS.FAMILY_MEMBERS, []);
-  },
-
-  resetAllData: () => {
-    saveStoredData(STORAGE_KEYS.TRANSACTIONS, SEED_TRANSACTIONS);
-    saveStoredData(STORAGE_KEYS.LOANS, SEED_LOANS);
-    saveStoredData(STORAGE_KEYS.BUDGETS, SEED_BUDGETS);
-    saveStoredData(STORAGE_KEYS.FAMILY_MEMBERS, SEED_FAMILY_MEMBERS);
-    saveStoredData(STORAGE_KEYS.GROCERIES, SEED_GROCERIES);
-    saveStoredData(STORAGE_KEYS.SHOPPING, SEED_SHOPPING);
-    saveStoredData(STORAGE_KEYS.REMINDERS, SEED_REMINDERS);
-    saveStoredData(STORAGE_KEYS.INSURANCE, SEED_INSURANCE);
-    saveStoredData(STORAGE_KEYS.MEDICAL, SEED_MEDICAL);
-    saveStoredData(STORAGE_KEYS.BILLS, SEED_BILLS);
-    saveStoredData(STORAGE_KEYS.NOTES, SEED_NOTES);
-  },
-
   exportBackupJson: () => {
     return JSON.stringify(
       {
