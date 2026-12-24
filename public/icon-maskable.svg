@@ -1,23 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bgM" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fb923c" />
-      <stop offset="50%" stop-color="#ea580c" />
-      <stop offset="100%" stop-color="#b45309" />
-    </linearGradient>
-    <linearGradient id="sunGradM" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fef08a" />
-      <stop offset="100%" stop-color="#ffffff" />
+    <linearGradient id="brandM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a4b"/>
+      <stop offset=".55" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
     </linearGradient>
   </defs>
-  <!-- Full-bleed background for Android adaptive maskable icon with 15% safe zone margin -->
-  <rect width="512" height="512" fill="url(#bgM)" />
-  <g transform="translate(76.8 76.8) scale(0.7)">
-    <g stroke="url(#sunGradM)" stroke-width="26" stroke-linecap="round" fill="none">
-      <circle cx="256" cy="256" r="144" stroke-opacity="0.34" stroke-width="16" />
-      <path d="M256 68V108 M256 404V444 M68 256H108 M404 256H444 M123 123L151 151 M361 361L389 389 M389 123L361 151 M151 361L123 389" />
-    </g>
-    <circle cx="256" cy="256" r="88" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="22" />
-    <path d="M270 198a62 62 0 0 0 0 116 56 56 0 0 1 0-116Z" fill="#ffffff" />
+  <rect width="512" height="512" fill="url(#brandM)"/>
+  <g transform="translate(76.8 76.8) scale(.7)">
+    <rect x="95" y="70" width="322" height="322" rx="40" fill="#f7fbfa"/>
+    <path d="M95 132h322" stroke="#cbdedb" stroke-width="16"/>
+    <path d="M166 48v52M346 48v52" stroke="#f4c66a" stroke-width="22" stroke-linecap="round"/>
+    <path d="m166 250 58 58 125-131" fill="none" stroke="#0f766e" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
