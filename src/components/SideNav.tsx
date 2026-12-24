@@ -75,7 +75,7 @@ export const SideNav: React.FC<SideNavProps> = ({
   ];
 
   return (
-    <aside className="hidden md:flex flex-col w-60 shrink-0 border-r border-stone-200/80 bg-white sticky top-[61px] h-[calc(100vh-61px)] overflow-y-auto scrollbar-none p-3 justify-between">
+    <aside className="hidden md:flex flex-col w-60 shrink-0 border-r border-slate-200/90 bg-white sticky top-[61px] h-[calc(100vh-61px)] overflow-y-auto scrollbar-none p-3 justify-between">
       <div className="space-y-5">
         {groups.map((group) => (
           <div key={group.heading} className="space-y-1">
@@ -91,12 +91,12 @@ export const SideNav: React.FC<SideNavProps> = ({
                   onClick={() => onSelectTab(item.id)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
                     isActive
-                      ? 'bg-stone-900 text-white shadow-sm'
-                      : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                      ? 'bg-gradient-to-r from-slate-800 to-teal-800 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
                   <span className="flex items-center space-x-2.5 min-w-0">
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400 stroke-[2.2]' : 'stroke-[1.8]'}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-200 stroke-[2.2]' : 'stroke-[1.8]'}`} />
                     <span className="truncate">{item.label}</span>
                   </span>
                   {item.badge !== undefined && item.badge > 0 && (
@@ -115,13 +115,13 @@ export const SideNav: React.FC<SideNavProps> = ({
         ))}
       </div>
 
-      <div className="pt-4 mt-4 border-t border-stone-200/80 space-y-1.5">
+      <div className="pt-4 mt-4 border-t border-slate-200/90 space-y-1.5">
         <button
           onClick={onOpenFamilySync}
           className={`w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
             isCloudConnected
-              ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-              : 'bg-stone-100 text-stone-700 hover:bg-stone-200/70'
+              ? 'bg-teal-50 text-teal-800 hover:bg-teal-100'
+              : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
           }`}
         >
           <Cloud className="w-4 h-4 shrink-0" />
@@ -141,7 +141,7 @@ export const SideNav: React.FC<SideNavProps> = ({
         {!Capacitor.isNativePlatform() && (
         <button
           onClick={onOpenAndroidCode}
-          className="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100 transition"
+          className="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 hover:bg-teal-100 transition"
         >
           <Code2 className="w-4 h-4 shrink-0" />
           <span className="truncate">
