@@ -7,6 +7,7 @@ import {
   Code2,
   Cloud,
   MapPin,
+  Home,
 } from 'lucide-react';
 import { GujaratiDateInfo } from '../types';
 import { Language } from '../utils/translations';
@@ -25,6 +26,8 @@ interface HeaderProps {
   onOpenFamilySync: () => void;
   isCloudConnected: boolean;
   onPlayChime: () => void;
+  showHomeButton: boolean;
+  onGoHome: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -38,6 +41,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenAndroidCode,
   onOpenFamilySync,
   isCloudConnected,
+  showHomeButton,
+  onGoHome,
 }) => {
   const panchangText =
     language === 'gu'
@@ -66,6 +71,16 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         <div className="flex items-center space-x-1.5 shrink-0">
+          {showHomeButton && (
+            <button
+              onClick={onGoHome}
+              aria-label={language === 'gu' ? 'ડેશબોર્ડ પર પાછા જાઓ' : 'Go to Dashboard'}
+              title={language === 'gu' ? 'હોમ / ડેશબોર્ડ' : 'Home / Dashboard'}
+              className="min-h-[36px] min-w-[36px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 apk-btn-3d text-white backdrop-blur-md transition active:scale-95"
+            >
+              <Home className="w-[18px] h-[18px] stroke-[2.3]" />
+            </button>
+          )}
           <div className="hidden sm:flex relative items-center bg-white/10 border border-white/20 apk-tile-3d rounded-xl px-2 min-h-[36px] backdrop-blur-md">
             <MapPin className="w-3.5 h-3.5 text-rose-200 shrink-0 mr-1 stroke-[2.3]" />
             <select
