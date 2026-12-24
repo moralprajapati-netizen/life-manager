@@ -21,6 +21,7 @@ import {
   CheckSquare,
   BarChart3,
   Wallet,
+  Calculator,
 } from 'lucide-react';
 import {
   Transaction,
@@ -143,6 +144,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     icon: React.ComponentType<{ className?: string }>;
     grad: string;
   }[] = [
+    { tab: 'calculator', label: language === 'gu' ? 'કેલ્ક્યુલેટર' : 'Calculator', icon: Calculator, grad: 'from-teal-500 to-cyan-600' },
     { tab: 'calendar', label: language === 'gu' ? 'પંચાંગ' : 'Panchang', icon: CalendarDays, grad: 'from-orange-400 to-rose-500' },
     { tab: 'choghadiya', label: language === 'gu' ? 'ચોઘડિયા' : 'Choghadiya', icon: Compass, grad: 'from-amber-400 to-orange-600' },
     { tab: 'loans', label: language === 'gu' ? 'લોન EMI' : 'Loans', icon: Landmark, grad: 'from-indigo-500 to-violet-600' },
