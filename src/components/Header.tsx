@@ -50,24 +50,10 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Vibrant 3D Android APK Launcher Brand Icon & Title */}
         <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 flex-1">
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-slate-800 via-teal-800 to-teal-600 apk-icon-3d text-white flex items-center justify-center shrink-0">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="w-5 h-5 drop-shadow-sm"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" strokeOpacity="0.4" />
-              <path
-                d="M12 3.5V5.5M12 18.5V20.5M3.5 12H5.5M18.5 12H20.5M6 6L7.4 7.4M16.6 16.6L18 18M18 6L16.6 7.4M7.4 16.6L6 18"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-              <circle cx="12" cy="12" r="4.3" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.9" />
-              <path
-                d="M12.6 9.3a2.9 2.9 0 0 0 0 5.4 2.7 2.7 0 0 1 0-5.4Z"
-                fill="currentColor"
-              />
+            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden="true">
+              <rect x="4" y="5.5" width="16" height="15" rx="3" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M8 3.5v4M16 3.5v4M4 10h16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              <path d="m8 15 2.2 2.2L16.5 11" stroke="#f4d28a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <div className="min-w-0 flex-1">
