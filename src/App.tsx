@@ -579,6 +579,8 @@ export default function App() {
               onOpenFamilySync={() => setIsFamilySyncModalOpen(true)}
               isCloudConnected={Boolean(firebaseUser)}
               onPlayChime={playTempleBellChime}
+              showHomeButton={currentTab !== 'dashboard'}
+              onGoHome={() => setCurrentTab('dashboard')}
             />
 
             <QuickModuleBar
