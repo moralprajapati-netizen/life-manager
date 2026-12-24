@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useRef, Component, ErrorInfo, ReactNode } from 'react';
 import { Header } from './components/Header';
+import { CalculatorView } from './components/CalculatorView';
 import { BottomNav, NavTab } from './components/BottomNav';
 import { SideNav } from './components/SideNav';
 import { QuickModuleBar } from './components/QuickModuleBar';
@@ -609,6 +610,8 @@ export default function App() {
                 isPhoneFrame ? 'overflow-y-auto overscroll-contain pb-8' : 'overflow-y-auto overscroll-contain pb-24 md:pb-8'
               }`}
             >
+              {currentTab === 'calculator' && <CalculatorView language={language} />}
+
               {currentTab === 'dashboard' && (
                 <DashboardView
                   expenses={expenses}
