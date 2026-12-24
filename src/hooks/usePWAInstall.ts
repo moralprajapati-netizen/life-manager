@@ -88,14 +88,20 @@ export function usePWAInstall() {
       });
       updateFnRef.current = updateSW;
       if (Capacitor.isNativePlatform()) {
+        let nativeCheckInProgress = false;
         const checkNativeRelease = async () => {
+          if (nativeCheckInProgress || !navigator.onLine) return;
+          nativeCheckInProgress = true;
           try {
-            const response = await fetch(PUBLIC_UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' });
-            if (!response.ok) {
-              if (navigator.onLine) setUpdateStatus('error');
-              return;
-            }
+            const response = await fetch(PUBLIC_UPDATE_FEED + '?t=' + Date.now(), {
+              cache: 'no-store',
+              headers: { Accept: 'application/json' },
+            });
+            if (!response.ok) throw new Error(`Update feed returned HTTP ${response.status}`);
             const remote = (await response.json()) as RemoteVersionInfo;
+            if (!Number.isFinite(remote.versionCode) || typeof remote.versionName !== 'string') {
+              throw new Error('Invalid update manifest');
+            }
             setRemoteVersion(remote);
             if (remote.versionCode > APP_VERSION_CODE && remote.apkUrl) {
               setUpdateAvailable(true);
@@ -108,12 +114,24 @@ export function usePWAInstall() {
               setUpdateStatus('up-to-date');
             }
           } catch {
-            // Do not report an offline connection as an update-feed failure.
             if (navigator.onLine) setUpdateStatus('error');
+          } finally {
+            nativeCheckInProgress = false;
           }
         };
+        const refreshNativeUpdate = () => {
+          if (document.visibilityState === 'visible') void checkNativeRelease();
+        };
         void checkNativeRelease();
-        nativeUpdateTimer = window.setInterval(checkNativeRelease, 6 * 60 * 60 * 1000);
+        nativeUpdateTimer = window.setInterval(checkNativeRelease, 30 * 60 * 1000);
+        window.addEventListener('online', checkNativeRelease);
+        window.addEventListener('focus', checkNativeRelease);
+        document.addEventListener('visibilitychange', refreshNativeUpdate);
+        onVisibility = () => {
+          document.removeEventListener('visibilitychange', refreshNativeUpdate);
+          window.removeEventListener('online', checkNativeRelease);
+          window.removeEventListener('focus', checkNativeRelease);
+        };
       }
     } catch {
       // Safe fallback in restricted iframe environments
@@ -124,7 +142,7 @@ export function usePWAInstall() {
       window.removeEventListener('appinstalled', handleAppInstalled);
       if (updateTimer) window.clearInterval(updateTimer);
       if (nativeUpdateTimer) window.clearInterval(nativeUpdateTimer);
-      if (onVisibility) document.removeEventListener('visibilitychange', onVisibility);
+      if (onVisibility) onVisibility();
     };
   }, []);
 
