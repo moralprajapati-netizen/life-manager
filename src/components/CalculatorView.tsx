@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Calculator, Delete, RotateCcw } from 'lucide-react';
+import { Calculator, RotateCcw } from 'lucide-react';
 import { Language } from '../utils/translations';
 
 interface Props { language: Language }
 
 function calculate(source: string): number {
-  const tokens = source.match(/(?:\\d+\\.?\\d*|\\.\\d+|[+\\-*/()%])/g) || [];
-  if (tokens.join('') !== source.replace(/\\s/g, '')) throw new Error('Invalid expression');
+  const tokens = source.match(/(?:\d+\.?\d*|\.\d+|[+\-*/()%])/g) || [];
+  if (tokens.join('') !== source.replace(/\s/g, '')) throw new Error('Invalid expression');
   let index = 0;
   const expression = (): number => {
     let value = term();
@@ -37,7 +37,7 @@ function calculate(source: string): number {
       if (tokens[index++] !== ')') throw new Error('Missing bracket');
     } else {
       const token = tokens[index++];
-      if (!token || !/^(?:\\d+\\.?\\d*|\\.\\d+)$/.test(token)) throw new Error('Invalid number');
+      if (!token || !/^(?:\d+\.?\d*|\.\d+)$/.test(token)) throw new Error('Invalid number');
       value = Number(token);
     }
     while (tokens[index] === '%') { index++; value /= 100; }
@@ -101,7 +101,7 @@ export const CalculatorView: React.FC<Props> = ({ language }) => {
       </div>
       <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_12px_35px_-20px_rgba(15,42,58,.35)]">
         <div className="min-h-32 rounded-2xl bg-slate-50 border border-slate-100 p-4 flex flex-col justify-end text-right mb-4 overflow-hidden">
-          <div className="min-h-8 text-slate-500 text-xl font-medium break-all">{expression.replace(/\\*/g, '×').replace(/\\//g, '÷')}</div>
+          <div className="min-h-8 text-slate-500 text-xl font-medium break-all">{expression.replace(/\*/g, '×').replace(/\//g, '÷')}</div>
           <div className="min-h-10 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 break-all">{result || '0'}</div>
         </div>
         <div className="grid grid-cols-4 gap-2.5">
