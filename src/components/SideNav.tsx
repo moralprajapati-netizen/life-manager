@@ -14,6 +14,7 @@ import {
   BarChart3,
   Cloud,
   Code2,
+  Calculator,
 } from 'lucide-react';
 import { NavTab } from './BottomNav';
 import { Language, TRANSLATIONS } from '../utils/translations';
@@ -70,6 +71,7 @@ export const SideNav: React.FC<SideNavProps> = ({
         { id: 'medical', label: language === 'gu' ? 'દવા અને સ્વાસ્થ્ય' : 'Medical & Health', icon: HeartPulse },
         { id: 'notes', label: language === 'gu' ? 'નોંધ અને કાર્યો' : 'Notes & Tasks', icon: CheckSquare },
         { id: 'reports', label: language === 'gu' ? 'બજેટ અને અહેવાલ' : 'Budgets & Reports', icon: BarChart3 },
+        { id: 'calculator', label: language === 'gu' ? 'કેલ્ક્યુલેટર' : 'Calculator', icon: Calculator },
       ],
     },
   ];
