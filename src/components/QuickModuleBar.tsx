@@ -11,6 +11,7 @@ import {
   HeartPulse,
   CheckSquare,
   BarChart3,
+  Calculator,
 } from 'lucide-react';
 import { NavTab } from './BottomNav';
 import { Language, TRANSLATIONS } from '../utils/translations';
@@ -53,6 +54,7 @@ export const QuickModuleBar: React.FC<QuickModuleBarProps> = ({
     { id: 'medical', label: language === 'gu' ? 'દવાઓ' : 'Medical', icon: HeartPulse, grad: 'from-teal-500 to-emerald-600', tint: 'text-teal-600' },
     { id: 'notes', label: language === 'gu' ? 'નોંધ' : 'Notes', icon: CheckSquare, grad: 'from-violet-500 to-purple-600', tint: 'text-violet-600' },
     { id: 'reports', label: language === 'gu' ? 'અહેવાલ' : 'Reports', icon: BarChart3, grad: 'from-fuchsia-500 to-purple-600', tint: 'text-fuchsia-600' },
+    { id: 'calculator', label: language === 'gu' ? 'કેલ્ક્યુલેટર' : 'Calculator', icon: Calculator, grad: 'from-slate-700 to-teal-700', tint: 'text-teal-700' },
   ];
 
   return (
