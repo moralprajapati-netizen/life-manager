@@ -20,7 +20,8 @@ export type NavTab =
   | 'bills'
   | 'medical'
   | 'notes'
-  | 'reports';
+  | 'reports'
+  | 'calculator';
 
 interface BottomNavProps {
   currentTab: NavTab;
@@ -86,7 +87,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     },
   ];
 
-  const isMoreActive = ['loans', 'calendar', 'bills', 'medical', 'notes', 'reports'].includes(currentTab);
+  const isMoreActive = ['loans', 'calendar', 'bills', 'medical', 'notes', 'reports', 'calculator'].includes(currentTab);
 
   return (
     <nav
