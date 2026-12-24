@@ -361,7 +361,7 @@ export const AutoUpdateBanner: React.FC<{ language: Language }> = ({ language })
   return (
     <div className="fixed top-[126px] sm:top-16 right-3 left-3 sm:left-auto z-50 flex items-center justify-between gap-2.5 rounded-2xl bg-stone-900 text-white px-3.5 py-2.5 shadow-2xl border border-orange-500/40 animate-in fade-in">
       <div className="flex items-center gap-2 min-w-0">
-        <RefreshCw className="w-4 h-4 text-orange-400 animate-spin shrink-0" />
+        <Download className="w-4 h-4 text-orange-400 shrink-0" />
         <span className="text-xs font-semibold truncate">
           {language === 'gu' ? 'નવું વર્ઝન તૈયાર છે!' : 'New app update ready!'}
         </span>
