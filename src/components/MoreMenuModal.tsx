@@ -13,6 +13,7 @@ import {
   Landmark,
   Cloud,
   Settings,
+  Calculator,
 } from 'lucide-react';
 import { NavTab } from './BottomNav';
 import { Language, TRANSLATIONS } from '../utils/translations';
@@ -43,6 +44,13 @@ export const MoreMenuModal: React.FC<MoreMenuModalProps> = ({
   const t = TRANSLATIONS[language];
 
   const menuSections = [
+    {
+      tab: 'calculator' as NavTab,
+      title: language === 'gu' ? 'કેલ્ક્યુલેટર' : 'Calculator',
+      subtitle: language === 'gu' ? 'ઝડપી સામાન્ય ગણતરી અને ટકાવારી' : 'Quick arithmetic and percentage calculations',
+      icon: Calculator,
+      iconColor: 'bg-gradient-to-br from-slate-700 to-teal-700 text-white',
+    },
     {
       tab: 'loans' as NavTab,
       title: language === 'gu' ? 'લોન અને EMI ટ્રેકર' : 'Loans & EMI Tracker',
