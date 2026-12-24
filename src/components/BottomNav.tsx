@@ -49,40 +49,40 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       label: t.dashboard,
       icon: LayoutDashboard,
       badge: 0,
-      activeGrad: 'from-orange-400 to-amber-600',
-      inactiveColor: 'text-orange-500',
+      activeGrad: 'from-slate-800 to-teal-700',
+      inactiveColor: 'text-teal-700',
     },
     {
       id: 'expenses' as NavTab,
       label: t.expenses,
       icon: Wallet,
       badge: 0,
-      activeGrad: 'from-emerald-400 to-teal-600',
-      inactiveColor: 'text-emerald-600',
+      activeGrad: 'from-teal-600 to-emerald-600',
+      inactiveColor: 'text-teal-700',
     },
     {
       id: 'grocery' as NavTab,
       label: t.grocery,
       icon: ShoppingBasket,
       badge: pendingGroceriesCount,
-      activeGrad: 'from-sky-400 to-blue-600',
-      inactiveColor: 'text-sky-600',
+      activeGrad: 'from-slate-700 to-cyan-700',
+      inactiveColor: 'text-slate-600',
     },
     {
       id: 'reminders' as NavTab,
       label: t.reminders,
       icon: Bell,
       badge: pendingRemindersCount,
-      activeGrad: 'from-rose-400 to-pink-600',
-      inactiveColor: 'text-rose-500',
+      activeGrad: 'from-rose-600 to-orange-500',
+      inactiveColor: 'text-rose-600',
     },
     {
       id: 'choghadiya' as NavTab,
       label: t.choghadiya,
       icon: Compass,
       badge: 0,
-      activeGrad: 'from-amber-400 to-orange-600',
-      inactiveColor: 'text-amber-600',
+      activeGrad: 'from-amber-500 to-orange-600',
+      inactiveColor: 'text-amber-700',
     },
   ];
 
@@ -90,7 +90,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      className={`w-full bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.1)] sticky bottom-0 z-40 safe-bottom shrink-0 ${
+      className={`w-full bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-5px_18px_-8px_rgba(15,42,58,0.16)] sticky bottom-0 z-40 safe-bottom shrink-0 ${
         isPhoneFrame ? 'block' : 'md:hidden block'
       }`}
     >
@@ -105,10 +105,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               className="flex-1 min-w-0 min-h-[56px] flex flex-col items-center justify-center py-0.5 px-0.5 relative transition group"
             >
               <div
-                className={`relative w-9 h-8 sm:w-10 rounded-2xl transition-all duration-200 flex items-center justify-center ${
+                className={`relative w-10 h-9 sm:w-10 rounded-xl transition-all duration-200 flex items-center justify-center ${
                   isActive
                     ? `bg-gradient-to-br ${item.activeGrad} apk-icon-3d text-white`
-                    : `${item.inactiveColor} bg-stone-100/80 group-hover:bg-stone-200/70`
+                    : `${item.inactiveColor} bg-slate-100 group-hover:bg-slate-200/70`
                 }`}
               >
                 <Icon className={`w-[18px] h-[18px] ${isActive ? 'stroke-[2.3] drop-shadow-sm' : 'stroke-[1.9]'}`} />
@@ -121,8 +121,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               <span
                 className={`text-[10px] sm:text-[10px] mt-1 tracking-tight transition truncate max-w-full px-0.5 ${
                   isActive
-                    ? 'font-extrabold text-stone-900'
-                    : 'font-semibold text-stone-500 group-hover:text-stone-800'
+                    ? 'font-bold text-slate-900'
+                    : 'font-medium text-slate-500 group-hover:text-slate-800'
                 }`}
               >
                 {item.label}
@@ -139,8 +139,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           <div
             className={`relative w-9 h-8 sm:w-10 rounded-2xl transition-all duration-200 flex items-center justify-center ${
               isMoreActive
-                ? 'bg-gradient-to-br from-violet-500 to-purple-600 apk-icon-3d text-white'
-                : 'text-violet-600 bg-stone-100/80 group-hover:bg-stone-200/70'
+                ? 'bg-gradient-to-br from-slate-700 to-teal-700 apk-icon-3d text-white'
+                : 'text-teal-700 bg-stone-100/80 group-hover:bg-stone-200/70'
             }`}
           >
             <LayoutGrid className={`w-[18px] h-[18px] ${isMoreActive ? 'stroke-[2.3] drop-shadow-sm' : 'stroke-[1.9]'}`} />
