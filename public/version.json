@@ -1,9 +1,9 @@
 {
-  "versionCode": 20,
-  "versionName": "2.3.6",
+  "versionCode": 21,
+  "versionName": "2.3.7",
   "minSupportedCode": 1,
   "apkUrl": "https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk",
-  "releaseNotes": "Premium mobile UI refresh: refined header, navigation, icon surfaces, borders, spacing and subtle motion.",
-  "releaseNotesGu": "મોબાઇલ એપમાં પ્રીમિયમ ડિઝાઇન: હેડર, નેવિગેશન, આઇકોન, બોર્ડર, સ્પેસિંગ અને હળવા એનિમેશનમાં સુધારા.",
-  "updatedAt": "2026-12-24T05:00:00Z"
+  "releaseNotes": "Premium teal-navy header redesign and built-in calculator with arithmetic and percentage support.",
+  "releaseNotesGu": "પ્રીમિયમ ટીલ-નેવી હેડર ડિઝાઇન સાથે સામાન્ય ગણતરી અને ટકાવારી માટે બિલ્ટ-ઇન કેલ્ક્યુલેટર ઉમેર્યું.",
+  "updatedAt": "2026-12-24T05:30:00Z"
 }
