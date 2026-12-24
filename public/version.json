@@ -1,9 +1,9 @@
 {
-  "versionCode": 21,
-  "versionName": "2.3.7",
+  "versionCode": 22,
+  "versionName": "2.3.8",
   "minSupportedCode": 1,
   "apkUrl": "https://github.com/moralprajapati-netizen/life-manager/releases/latest/download/life-manager.apk",
-  "releaseNotes": "Premium teal-navy header redesign and built-in calculator with arithmetic and percentage support.",
-  "releaseNotesGu": "પ્રીમિયમ ટીલ-નેવી હેડર ડિઝાઇન સાથે સામાન્ય ગણતરી અને ટકાવારી માટે બિલ્ટ-ઇન કેલ્ક્યુલેટર ઉમેર્યું.",
-  "updatedAt": "2026-12-24T05:30:00Z"
+  "releaseNotes": "Dashboard calculator shortcut and one-tap Home navigation from every service.",
+  "releaseNotesGu": "ડેશબોર્ડમાં કેલ્ક્યુલેટર શોર્ટકટ અને દરેક સર્વિસમાંથી એક ટૅપમાં હોમ પર પાછા જવાની સુવિધા.",
+  "updatedAt": "2026-12-24T06:00:00Z"
 }
